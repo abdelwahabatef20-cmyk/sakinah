@@ -1,0 +1,146 @@
+[
+ {
+  "name": "tafsir",
+  "caption": "Tafsir and verse notes",
+  "route": "/quran/67?ayah=1&view=tafsir",
+  "note": "Verse context, commentary edition picker, and the licence gate that keeps unlicensed commentary off the page."
+ },
+ {
+  "name": "azkar",
+  "caption": "Azkar",
+  "route": "/azkar",
+  "note": "Categories, a counted set, and per-user progress."
+ },
+ {
+  "name": "search",
+  "caption": "Search results",
+  "route": "/search?q=\u0627\u0644\u0631\u062d\u0645\u0646",
+  "note": "Real hits from the bundled Quran and hadith data, with diacritics normalised."
+ },
+ {
+  "name": "auth-signin",
+  "caption": "Sign in",
+  "route": "/auth/sign-in",
+  "note": "Email and password, with Google marked as later work."
+ },
+ {
+  "name": "auth-register",
+  "caption": "Create account",
+  "route": "/auth/register",
+  "note": "Account creation with the terms the user actually accepts."
+ },
+ {
+  "name": "auth-verify",
+  "caption": "Verify email",
+  "route": "/auth/verify",
+  "note": "Six-digit code, resend timer, and why verification matters."
+ },
+ {
+  "name": "auth-reset",
+  "caption": "Reset password",
+  "route": "/auth/reset",
+  "note": "Request form plus the state after sending."
+ },
+ {
+  "name": "dashboard",
+  "caption": "Dashboard overview",
+  "route": "/account",
+  "note": "Streak, weekly reading, saved items, and a resume card."
+ },
+ {
+  "name": "favourites",
+  "caption": "Favourites",
+  "route": "/account/favourites",
+  "note": "Bookmarks, highlights and notes with the full verse."
+ },
+ {
+  "name": "notifications",
+  "caption": "Notifications",
+  "route": "/account/notifications",
+  "note": "Competition deadlines, replies, and content updates."
+ },
+ {
+  "name": "settings",
+  "caption": "Account settings",
+  "route": "/account/settings",
+  "note": "Profile, reading preferences, security, and the delete-account zone."
+ },
+ {
+  "name": "competitions",
+  "caption": "Competitions list",
+  "route": "/competitions",
+  "note": "Open and closed competitions with deadlines."
+ },
+ {
+  "name": "competition-detail",
+  "caption": "Competition detail",
+  "route": "/competitions/al-mulk",
+  "note": "Rules, prizes, timeline, and the entry state for this user."
+ },
+ {
+  "name": "competition-submit",
+  "caption": "Submit an entry",
+  "route": "/competitions/al-mulk/submit",
+  "note": "Upload, preview, and the checklist before sending."
+ },
+ {
+  "name": "leaderboard",
+  "caption": "Leaderboard",
+  "route": "/competitions/al-mulk/leaderboard",
+  "note": "Ranked scores with the user highlighted."
+ },
+ {
+  "name": "sources",
+  "caption": "Sources and licences",
+  "route": "/sources",
+  "note": "Every source with its licence state, and the publishing gate in plain words."
+ },
+ {
+  "name": "admin-overview",
+  "caption": "Admin overview",
+  "route": "/admin",
+  "note": "Review queue, counts, and the latest events."
+ },
+ {
+  "name": "admin-content",
+  "caption": "Admin content review",
+  "route": "/admin/content",
+  "note": "Items awaiting review, with licence state beside each one."
+ },
+ {
+  "name": "admin-users",
+  "caption": "Admin users",
+  "route": "/admin/users",
+  "note": "Accounts, roles and verification."
+ },
+ {
+  "name": "admin-competitions",
+  "caption": "Admin competitions",
+  "route": "/admin/competitions",
+  "note": "Competition management and result approval."
+ },
+ {
+  "name": "admin-recitations",
+  "caption": "Admin reciters and audio",
+  "route": "/admin/recitations",
+  "note": "Audio sources and the publishing state of each."
+ },
+ {
+  "name": "admin-reports",
+  "caption": "Admin reports",
+  "route": "/admin/reports",
+  "note": "User reports ordered by severity."
+ },
+ {
+  "name": "admin-audit",
+  "caption": "Admin audit log",
+  "route": "/admin/audit",
+  "note": "Every change with its actor and time."
+ },
+ {
+  "name": "states",
+  "caption": "Empty, loading and error states",
+  "route": "every page",
+  "note": "The three states each screen must handle, built from the same components."
+ }
+]

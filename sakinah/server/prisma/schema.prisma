@@ -1,0 +1,781 @@
+// SAKINAH data model. Mirrors the ERD approved in docs/phase1-v1.1.md §7.
+// Every model carries @map/@map so the SQL names match the ERD column names.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------- enums
+enum LicenseStatus {
+  unverified
+  cleared
+  rejected
+}
+
+enum LicenseContentType {
+  QURAN_AYAH
+  HADITH
+  TAFSIR_ENTRY
+  MEDIA
+  RECITATION
+  ZIKR
+}
+
+enum ReviewStatus {
+  draft
+  pending_review
+  approved
+  rejected
+}
+
+enum CompetitionStatus {
+  draft
+  published
+  running
+  closed
+  results
+}
+
+enum SubmissionStatus {
+  pending
+  approved
+  rejected
+}
+
+enum NotificationType {
+  competition
+  reply
+  content
+  system
+}
+
+// ---------------------------------------------------------------- identity
+model User {
+  id            String    @id @default(cuid())
+  fullName      String    @map("full_name")
+  email         String    @unique
+  passwordHash  String    @map("password_hash")
+  avatarUrl     String?   @map("avatar_url")
+  language      String    @default("ar")
+  theme         String    @default("light")
+  readerFontSize Int      @default(26) @map("reader_font_size")
+  defaultReciter String?  @map("default_reciter")
+  status        String    @default("active")
+  emailVerifiedAt DateTime? @map("email_verified_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  deletedAt     DateTime? @map("deleted_at")
+
+  roles          UserRole[]
+  refreshTokens  RefreshToken[]
+  resetTokens    PasswordResetToken[]
+  verifyTokens   EmailVerificationToken[]
+  bookmarks      Bookmark[]
+  highlights     Highlight[]
+  progress       ReadingProgress?
+  sessions       ReadingSession[]
+  favAyahs       FavoriteAyah[]
+  favHadiths     FavoriteHadith[]
+  favZikrs       FavoriteZikr[]
+  favMedia       FavoriteMedia[]
+  achievements   UserAchievement[]
+  notifications  Notification[]
+  registrations  CompetitionRegistration[]
+  submissions    Submission[]        @relation("submitted_by")
+  reviews        SubmissionReview[]  @relation("reviewed_by")
+  results        CompetitionResult[]
+  auditLogs      AuditLog[]
+  createdCompetitions Competition[]  @relation("competition_creator")
+  verifiedLicenses ContentLicense[]  @relation("license_verifier")
+  createdHadiths   Hadith[]          @relation("hadith_author")
+  editedHadiths    Hadith[]          @relation("hadith_editor")
+  createdTafsir    TafsirEntry[]     @relation("tafsir_author")
+  editedTafsir     TafsirEntry[]     @relation("tafsir_editor")
+  createdZikrs     Zikr[]            @relation("zikr_author")
+  editedZikrs      Zikr[]            @relation("zikr_editor")
+
+  @@index([email])
+  @@map("users")
+}
+
+model Role {
+  id      String @id @default(cuid())
+  name    String @unique
+  labelAr String @map("label_ar")
+  labelEn String @map("label_en")
+  isSystem Boolean @default(false) @map("is_system")
+
+  users       UserRole[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id      String @id @default(cuid())
+  key     String @unique
+  labelAr String @map("label_ar")
+  labelEn String @map("label_en")
+
+  roles RolePermission[]
+
+  @@map("permissions")
+}
+
+model UserRole {
+  userId String @map("user_id")
+  roleId String @map("role_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  roleId       String @map("role_id")
+  permissionId String @map("permission_id")
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  userAgent String?   @map("user_agent")
+  ip        String?
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model EmailVerificationToken {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  codeHash  String    @map("code_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("email_verification_tokens")
+}
+
+// ---------------------------------------------------------------- quran
+model Surah {
+  id            Int     @id
+  number        Int     @unique
+  nameAr        String  @map("name_ar")
+  nameEn        String  @map("name_en")
+  translationEn String  @map("translation_en")
+  revelationType String @map("revelation_type")
+  ayahCount     Int     @map("ayah_count")
+  firstJuz      Int     @map("first_juz")
+  pageStart     Int     @map("page_start")
+  pageEnd       Int     @map("page_end")
+
+  ayahs        Ayah[]
+  recitations  RecitationAudio[]
+  progress     ReadingProgress[]
+  sessions     ReadingSession[]
+
+  @@map("surahs")
+}
+
+model Ayah {
+  id             Int     @id
+  surahId        Int     @map("surah_id")
+  numberInSurah  Int     @map("number_in_surah")
+  globalNumber   Int     @unique @map("global_number")
+  textUthmani    String  @map("text_uthmani")
+  textSimple     String  @map("text_simple")
+  translation    String?
+  juz            Int
+  hizbQuarter    Int     @map("hizb_quarter")
+  page           Int
+  sajda          Boolean @default(false)
+  reviewStatus   ReviewStatus @default(pending_review) @map("review_status")
+  publishedAt    DateTime? @map("published_at")
+  /// Filled by the trigger in migration 0003; queried with $queryRaw, never through the client.
+  searchVector   Unsupported("tsvector")? @map("search_vector")
+  surah          Surah   @relation(fields: [surahId], references: [id])
+
+  tafsir      TafsirEntry[]
+  bookmarks   Bookmark[]
+  highlights  Highlight[]
+  favAyahs    FavoriteAyah[]
+  progress    ReadingProgress[]
+  licenses    ContentLicense[] @relation("license_ayah")
+
+  @@unique([surahId, numberInSurah])
+  @@index([surahId, numberInSurah])
+  @@map("ayahs")
+}
+
+model Reciter {
+  id        String  @id @default(cuid())
+  slug      String  @unique
+  nameAr    String  @map("name_ar")
+  nameEn    String  @map("name_en")
+  originAr  String? @map("origin_ar")
+  originEn  String? @map("origin_en")
+  bioAr     String? @map("bio_ar")
+  bioEn     String? @map("bio_en")
+  imageUrl  String? @map("image_url")
+  sortOrder Int     @default(0) @map("sort_order")
+  isActive  Boolean @default(true) @map("is_active")
+
+  audio RecitationAudio[]
+
+  @@map("reciters")
+}
+
+model RecitationAudio {
+  id              String   @id @default(cuid())
+  reciterId       String   @map("reciter_id")
+  surahId         Int      @map("surah_id")
+  url             String
+  durationSeconds Int?     @map("duration_seconds")
+  bitrate         Int?
+  source          String?
+  licenseNote     String?  @map("license_note")
+  reviewStatus    ReviewStatus @default(pending_review) @map("review_status")
+  publishedAt     DateTime? @map("published_at")
+  reciter         Reciter  @relation(fields: [reciterId], references: [id], onDelete: Cascade)
+  surah           Surah    @relation(fields: [surahId], references: [id])
+
+  licenses ContentLicense[] @relation("license_recitation")
+
+  @@unique([reciterId, surahId])
+  @@index([surahId])
+  @@map("recitation_audio")
+}
+
+model TafsirBook {
+  id           String @id @default(cuid())
+  slug         String @unique
+  nameAr       String @map("name_ar")
+  nameEn       String @map("name_en")
+  authorAr     String? @map("author_ar")
+  authorEn     String? @map("author_en")
+  language     String @default("ar")
+  reviewStatus ReviewStatus @default(pending_review) @map("review_status")
+
+  entries TafsirEntry[]
+
+  @@map("tafsir_books")
+}
+
+model TafsirEntry {
+  id           String   @id @default(cuid())
+  bookId       String   @map("book_id")
+  ayahId       Int      @map("ayah_id")
+  text         String
+  sourceRef    String?  @map("source_ref")
+  reviewStatus ReviewStatus @default(pending_review) @map("review_status")
+  publishedAt  DateTime? @map("published_at")
+  book         TafsirBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  ayah         Ayah     @relation(fields: [ayahId], references: [id])
+
+  /// Who typed this row in the dashboard, and when. Imported rows leave it null.
+  createdById String?   @map("created_by_id")
+  updatedById String?   @map("updated_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  createdBy   User?     @relation("tafsir_author", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy   User?     @relation("tafsir_editor", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  licenses ContentLicense[] @relation("license_tafsir")
+
+  @@unique([bookId, ayahId])
+  @@index([ayahId])
+  @@index([createdById])
+  @@map("tafsir_entries")
+}
+
+// ---------------------------------------------------------------- hadith, azkar, media
+model HadithCollection {
+  id           String @id @default(cuid())
+  slug         String @unique
+  nameAr       String @map("name_ar")
+  nameEn       String @map("name_en")
+  authorAr     String? @map("author_ar")
+  hadithCount  Int    @default(0) @map("hadith_count")
+  reviewStatus ReviewStatus @default(pending_review) @map("review_status")
+
+  books HadithBook[]
+
+  @@map("hadith_collections")
+}
+
+model HadithBook {
+  id           String @id @default(cuid())
+  collectionId String @map("collection_id")
+  number       Int
+  nameAr       String @map("name_ar")
+  nameEn       String @map("name_en")
+  hadithCount  Int    @default(0) @map("hadith_count")
+  collection   HadithCollection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  hadiths Hadith[]
+
+  @@unique([collectionId, number])
+  @@map("hadith_books")
+}
+
+model Hadith {
+  id           String   @id @default(cuid())
+  bookId       String   @map("book_id")
+  numberInBook Int      @map("number_in_book")
+  textAr       String   @map("text_ar")
+  textEn       String?  @map("text_en")
+  narrator     String?
+  grade        String?
+  gradeBy      String?  @map("grade_by")
+  reference    String?
+  reviewStatus ReviewStatus @default(pending_review) @map("review_status")
+  publishedAt  DateTime? @map("published_at")
+  /// Filled by the trigger in migration 0003; queried with $queryRaw, never through the client.
+  searchVector Unsupported("tsvector")? @map("search_vector")
+  book         HadithBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  /// Who typed this row in the dashboard, and when. Imported rows leave it null.
+  createdById String?   @map("created_by_id")
+  updatedById String?   @map("updated_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  createdBy   User?     @relation("hadith_author", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy   User?     @relation("hadith_editor", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  favHadiths FavoriteHadith[]
+  licenses   ContentLicense[] @relation("license_hadith")
+
+  @@unique([bookId, numberInBook])
+  @@index([bookId])
+  @@index([createdById])
+  @@map("hadiths")
+}
+
+model AzkarCategory {
+  id        String @id @default(cuid())
+  slug      String @unique
+  nameAr    String @map("name_ar")
+  nameEn    String @map("name_en")
+  sortOrder Int    @default(0) @map("sort_order")
+
+  zikrs Zikr[]
+
+  @@map("azkar_categories")
+}
+
+model Zikr {
+  id            String   @id @default(cuid())
+  categoryId    String   @map("category_id")
+  textAr        String   @map("text_ar")
+  translationEn String?  @map("translation_en")
+  repeatCount   Int      @default(1) @map("repeat_count")
+  source        String?
+  virtue        String?
+  reviewStatus  ReviewStatus @default(pending_review) @map("review_status")
+  publishedAt   DateTime? @map("published_at")
+  category      AzkarCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  /// Who typed this row in the dashboard, and when. Imported rows leave it null.
+  createdById String?   @map("created_by_id")
+  updatedById String?   @map("updated_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  createdBy   User?     @relation("zikr_author", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy   User?     @relation("zikr_editor", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  favZikrs FavoriteZikr[]
+  licenses ContentLicense[] @relation("license_zikr")
+
+  @@index([categoryId])
+  @@index([createdById])
+  @@map("zikrs")
+}
+
+model MediaCategory {
+  id        String @id @default(cuid())
+  slug      String @unique
+  nameAr    String @map("name_ar")
+  nameEn    String @map("name_en")
+  sortOrder Int    @default(0) @map("sort_order")
+
+  media Media[]
+
+  @@map("media_categories")
+}
+
+model Media {
+  id           String   @id @default(cuid())
+  categoryId   String   @map("category_id")
+  titleAr      String?  @map("title_ar")
+  titleEn      String?  @map("title_en")
+  url          String
+  thumbUrl     String?  @map("thumb_url")
+  width        Int?
+  height       Int?
+  credit       String?
+  license      String?
+  licenseUrl   String?  @map("license_url")
+  sourceUrl    String?  @map("source_url")
+  reviewStatus ReviewStatus @default(pending_review) @map("review_status")
+  publishedAt  DateTime? @map("published_at")
+  category     MediaCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  favMedia FavoriteMedia[]
+  licenses ContentLicense[] @relation("license_media")
+
+  @@index([categoryId])
+  @@map("media")
+}
+
+// ---------------------------------------------------------------- user activity
+model FavoriteAyah {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  ayahId    Int      @map("ayah_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ayah      Ayah     @relation(fields: [ayahId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, ayahId])
+  @@map("favorite_ayahs")
+}
+
+model FavoriteHadith {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  hadithId  String   @map("hadith_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hadith    Hadith   @relation(fields: [hadithId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, hadithId])
+  @@map("favorite_hadiths")
+}
+
+model FavoriteZikr {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  zikrId    String   @map("zikr_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  zikr      Zikr     @relation(fields: [zikrId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, zikrId])
+  @@map("favorite_zikrs")
+}
+
+model FavoriteMedia {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  mediaId   String   @map("media_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  media     Media    @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mediaId])
+  @@map("favorite_media")
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  ayahId    Int      @map("ayah_id")
+  name      String
+  colour    String   @default("gold")
+  note      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ayah      Ayah     @relation(fields: [ayahId], references: [id])
+
+  @@unique([userId, ayahId, name])
+  @@index([userId, createdAt])
+  @@map("bookmarks")
+}
+
+model Highlight {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  ayahId      Int      @map("ayah_id")
+  startOffset Int      @map("start_offset")
+  endOffset   Int      @map("end_offset")
+  colour      String   @default("gold")
+  note        String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ayah        Ayah     @relation(fields: [ayahId], references: [id])
+
+  @@index([userId, ayahId])
+  @@map("highlights")
+}
+
+model ReadingProgress {
+  id        String   @id @default(cuid())
+  userId    String   @unique @map("user_id")
+  surahId   Int      @map("surah_id")
+  ayahId    Int      @map("ayah_id")
+  juz       Int?
+  page      Int?
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  surah     Surah    @relation(fields: [surahId], references: [id])
+  ayah      Ayah     @relation(fields: [ayahId], references: [id])
+
+  @@map("reading_progress")
+}
+
+model ReadingSession {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  surahId   Int      @map("surah_id")
+  fromAyah  Int      @map("from_ayah")
+  toAyah    Int      @map("to_ayah")
+  pages     Int      @default(0)
+  seconds   Int
+  device    String?
+  startedAt DateTime @map("started_at")
+  endedAt   DateTime @map("ended_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  surah     Surah    @relation(fields: [surahId], references: [id])
+
+  @@index([userId, startedAt])
+  @@map("reading_sessions")
+}
+
+model Achievement {
+  id            String @id @default(cuid())
+  slug          String @unique
+  nameAr        String @map("name_ar")
+  nameEn        String @map("name_en")
+  descriptionAr String? @map("description_ar")
+  descriptionEn String? @map("description_en")
+  icon          String?
+
+  awarded UserAchievement[]
+
+  @@map("achievements")
+}
+
+model UserAchievement {
+  userId        String   @map("user_id")
+  achievementId String   @map("achievement_id")
+  awardedAt     DateTime @default(now()) @map("awarded_at")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@id([userId, achievementId])
+  @@map("user_achievements")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  type      NotificationType
+  titleAr   String   @map("title_ar")
+  titleEn   String   @map("title_en")
+  bodyAr    String?  @map("body_ar")
+  bodyEn    String?  @map("body_en")
+  link      String?
+  // Set when the notice must not be written twice (a sweep that runs again),
+  // null when every occurrence deserves its own row.
+  dedupeKey String?  @unique @map("dedupe_key")
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("notifications")
+}
+
+// ---------------------------------------------------------------- competitions
+model Competition {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  titleAr       String   @map("title_ar")
+  titleEn       String   @map("title_en")
+  descriptionAr String?  @map("description_ar")
+  descriptionEn String?  @map("description_en")
+  type          String   @default("recitation")
+  unit          String   @default("pages")
+  rulesAr       String?  @map("rules_ar")
+  rulesEn       String?  @map("rules_en")
+  startsAt      DateTime @map("starts_at")
+  endsAt        DateTime @map("ends_at")
+  status        CompetitionStatus @default(draft)
+  createdById   String   @map("created_by")
+  createdAt     DateTime @default(now()) @map("created_at")
+  createdBy     User     @relation("competition_creator", fields: [createdById], references: [id])
+
+  registrations CompetitionRegistration[]
+  results       CompetitionResult[]
+
+  @@index([status, endsAt])
+  @@map("competitions")
+}
+
+model CompetitionRegistration {
+  id            String   @id @default(cuid())
+  competitionId String   @map("competition_id")
+  userId        String   @map("user_id")
+  registeredAt  DateTime @default(now()) @map("registered_at")
+  status        String   @default("registered")
+  competition   Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  submissions Submission[]
+
+  @@unique([competitionId, userId])
+  @@map("competition_registrations")
+}
+
+model Submission {
+  id             String   @id @default(cuid())
+  registrationId String   @map("registration_id")
+  submittedById  String   @map("submitted_by_id")
+  amount         Int      @default(0)
+  unit           String   @default("score")
+  evidenceUrl    String?  @map("evidence_url")
+  note           String?
+  status         SubmissionStatus @default(pending)
+  submittedAt    DateTime @default(now()) @map("submitted_at")
+  reviewedAt     DateTime? @map("reviewed_at")
+  reviewReason   String?  @map("review_reason")
+  registration   CompetitionRegistration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  submittedBy    User     @relation("submitted_by", fields: [submittedById], references: [id])
+
+  reviews SubmissionReview[]
+
+  @@index([registrationId, status])
+  @@map("submissions")
+}
+
+model SubmissionReview {
+  id           String   @id @default(cuid())
+  submissionId String   @map("submission_id")
+  reviewerId   String   @map("reviewer_id")
+  decision     SubmissionStatus
+  reason       String?
+  reviewedAt   DateTime @default(now()) @map("reviewed_at")
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  reviewer     User     @relation("reviewed_by", fields: [reviewerId], references: [id])
+
+  @@index([submissionId])
+  @@map("submission_reviews")
+}
+
+model CompetitionResult {
+  id            String   @id @default(cuid())
+  competitionId String   @map("competition_id")
+  userId        String   @map("user_id")
+  rank          Int
+  score         Float
+  approvedUnits Int      @map("approved_units")
+  finalisedAt   DateTime @default(now()) @map("finalised_at")
+  competition   Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([competitionId, userId])
+  @@index([competitionId, rank])
+  @@map("competition_results")
+}
+
+// ---------------------------------------------------------------- licensing and operations
+// A licence belongs to a content row of any type, so the table carries one
+// nullable FK per type and a check constraint (in the migration) that exactly
+// one of them is set and matches content_type. That keeps a real foreign key,
+// which a (content_type, content_id) pair cannot.
+model ContentLicense {
+  id            String   @id @default(cuid())
+  contentType   LicenseContentType @map("content_type")
+  sourceName    String   @map("source_name")
+  sourceUrl     String?  @map("source_url")
+  licenseName   String   @map("license_name")
+  licenseUrl    String?  @map("license_url")
+  rightsHolder  String?  @map("rights_holder")
+  permissionRef String?  @map("permission_ref")
+  termsSummary  String?  @map("terms_summary")
+  retrievedAt   DateTime? @map("retrieved_at")
+  status        LicenseStatus @default(unverified)
+  verifiedById  String?  @map("verified_by")
+  verifiedAt    DateTime? @map("verified_at")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  ayahId           Int?     @map("ayah_id")
+  hadithId         String?  @map("hadith_id")
+  tafsirEntryId    String?  @map("tafsir_entry_id")
+  mediaId          String?  @map("media_id")
+  recitationId     String?  @map("recitation_id")
+  zikrId           String?  @map("zikr_id")
+
+  ayah        Ayah?           @relation("license_ayah", fields: [ayahId], references: [id], onDelete: Cascade)
+  hadith      Hadith?         @relation("license_hadith", fields: [hadithId], references: [id], onDelete: Cascade)
+  tafsirEntry TafsirEntry?    @relation("license_tafsir", fields: [tafsirEntryId], references: [id], onDelete: Cascade)
+  media       Media?          @relation("license_media", fields: [mediaId], references: [id], onDelete: Cascade)
+  recitation  RecitationAudio? @relation("license_recitation", fields: [recitationId], references: [id], onDelete: Cascade)
+  zikr        Zikr?           @relation("license_zikr", fields: [zikrId], references: [id], onDelete: Cascade)
+  verifiedBy  User?           @relation("license_verifier", fields: [verifiedById], references: [id])
+
+  @@index([status, contentType])
+  @@map("content_licenses")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?  @map("actor_id")
+  action    String
+  entity    String
+  entityId  String?  @map("entity_id")
+  before    Json?
+  after     Json?
+  ip        String?
+  requestId String?  @map("request_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  actor     User?    @relation(fields: [actorId], references: [id])
+
+  @@index([createdAt])
+  @@index([entity, entityId])
+  @@map("audit_logs")
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("settings")
+}

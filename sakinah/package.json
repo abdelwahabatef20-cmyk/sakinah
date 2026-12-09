@@ -1,0 +1,32 @@
+{
+  "name": "sakinah",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/gate-build.mjs",
+    "gate:verify": "node scripts/gate-build.mjs --verify",
+    "preview": "vite preview",
+    "test": "node --test src/lib/counts.test.mjs scripts/publication-gate.test.mjs",
+    "data:quran": "node scripts/fetch-quran-data.mjs",
+    "data:fonts": "node scripts/fetch-fonts.mjs",
+    "data:tafsir": "node scripts/fetch-tafsir.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "puppeteer-core": "^26.0.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

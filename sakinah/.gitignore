@@ -1,0 +1,9 @@
+node_modules/
+dist/
+docs/shots/
+*.log
+docs/design-set/
+__pycache__/
+server/node_modules/
+server/.env
+server/prisma/*.db

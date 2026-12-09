@@ -1,0 +1,27 @@
+/** The notifications screen and the header bell, both languages. */
+import { mkdir } from 'node:fs/promises';
+import puppeteer from 'puppeteer-core';
+const BASE = process.env.BASE ?? 'http://127.0.0.1:4173';
+const OUT = 'docs/screenshots';
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+await mkdir(OUT, { recursive: true });
+const page = await browser.newPage();
+page.on('pageerror', (e) => console.log('PAGEERROR', String(e).slice(0, 200)));
+await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 2 });
+await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+await page.evaluate(() => localStorage.setItem('sakinah:lang', 'ar'));
+await page.goto(`${BASE}/signin`, { waitUntil: 'networkidle0' });
+await page.type('#email', 'admin@sakinah.test');
+await page.type('#password', 'sakinah-admin-2026');
+await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }).catch(() => {}), page.click('button[type="submit"]')]);
+await wait(900);
+await page.goto(`${BASE}/notifications`, { waitUntil: 'networkidle0' });
+await wait(1400);
+await page.screenshot({ path: `${OUT}/notifications-ar.png` });
+console.log('ar:', (await page.evaluate(() => document.body.innerText)).slice(0, 240).replace(/\n/g, ' | '));
+await page.evaluate(() => localStorage.setItem('sakinah:lang', 'en'));
+await page.goto(`${BASE}/notifications`, { waitUntil: 'networkidle0' });
+await wait(1400);
+await page.screenshot({ path: `${OUT}/notifications-en.png` });
+await browser.close();

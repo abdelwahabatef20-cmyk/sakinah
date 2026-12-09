@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SAKINAH Phase 1 Analysis</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <link rel="stylesheet" href="phase1.css" />
+</head>
+<body>
+<div class="cover">
+<div class="cover-mark"><svg width="60" height="60" viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#c6a34a" stroke-width="1.1"><rect x="11.5" y="11.5" width="21" height="21" rx="1.5"/><rect x="11.5" y="11.5" width="21" height="21" rx="1.5" transform="rotate(45 22 22)"/></g><circle cx="22" cy="22" r="3" fill="#c6a34a"/></svg></div>
+<p class="cover-kicker">Technical proposal</p>
+<h1 class="cover-title">SAKINAH</h1>
+<p class="cover-sub">Phase 1 &middot; Requirements Analysis and Technical Plan</p>
+<div class="cover-rule"></div>
+<table class="cover-meta">
+<tr><th>Project</th><td>SAKINAH, a comprehensive Quranic and Islamic web platform</td></tr>
+<tr><th>Document</th><td>SAK-ANL-001, version 1.0</td></tr>
+<tr><th>Date</th><td>9 December 2026</td></tr>
+<tr><th>Prepared for</th><td>Abdelwahab Atef</td></tr>
+<tr><th>Status</th><td>For review and approval. No implementation starts before your sign-off.</td></tr>
+<tr><th>Inputs</th><td>SAK-SRS-001 v1.0 (12 sections, FR-01 to FR-13, NFR-01 to NFR-07) and the engineering brief of 9 December 2026</td></tr>
+</table>
+<p class="cover-foot">Answer the nine questions in section 3.2 and Phase 1 begins.</p>
+</div>
+
+<h2 id="executive-summary">Executive summary</h2>
+<p>SAKINAH is a bilingual, production-grade platform around the Quran: reading, recitation, tafsir, hadith, azkar, an Islamic image library, competitions with a leaderboard, user accounts with a dashboard, and a full admin area. Arabic is the primary language and the layout is RTL by default; English is a first-class second language, not a translation afterthought.</p>
+<p>This document answers the eight items in your brief. Three things are worth reading first:</p>
+<ol>
+<li><strong>The plan puts your priorities first.</strong> The first release is ordered around the parts you said matter most: the ayat presented with a clear surah and ayah structure, the per-surah audio recitation, the hadith library and the image library, all inside a design system built before any feature screen. Competitions and the admin area come after, because they depend on accounts.</li>
+<li><strong>The SRS puts hadith, azkar, tafsir and images in version 2.0, and competitions plus accounts in the MVP.</strong> Your latest priority order is the opposite for hadith and images. I propose a re-sequenced roadmap (section 6) that follows your priority, and I need you to confirm the change (Q5 in section 3).</li>
+<li><strong>Nine decisions need your answer.</strong> Each one has a recommended default, so you can approve them in one line and we start. They are all in section 3.2. The most important is Q1: which English translation and which tafsir books we are allowed to publish, because both are copyrighted works and the choice has legal weight for a public platform.</li>
+</ol>
+<hr />
+<h2 id="1-understanding-of-the-project">1. Understanding of the project</h2>
+<h3 id="11-what-sakinah-is">1.1 What SAKINAH is</h3>
+<p>A public website, in Arabic and English, that brings the core Quranic and Islamic services into one place:</p>
+<ul>
+<li>The complete Quran in the Uthmanic script with full tashkeel, readable on a phone as comfortably as on a desktop, with a remembered reading position.</li>
+<li>Audio recitation, surah by surah, from a set of well-known reciters, with a player that behaves like a real media player.</li>
+<li>Supporting libraries: tafsir linked to verses, hadith arranged by collection and book with source and grade, azkar with counters, and a curated image library.</li>
+<li>A community layer: accounts, saved favourites, reading progress, competitions, submissions, review, ranking, a leaderboard and notifications.</li>
+<li>An admin area with role-based permissions, content review before publishing, and an audit log of administrative actions.</li>
+</ul>
+<h3 id="12-what-production-ready-means-here">1.2 What "production-ready" means here</h3>
+<p>The brief rules out the usual shortcuts, and I agree with all of them. In practice this means:</p>
+<ul>
+<li><strong>No dead buttons.</strong> Every control on screen either works or is not shown. Where a module is not built yet, it is labelled as not yet available rather than rendered as decoration.</li>
+<li><strong>No invented content.</strong> Quranic text and hadith come from documented, licensed sources with a recorded origin, never from a model or a placeholder.</li>
+<li><strong>No fake data presented as real.</strong> Sample content is confined to development seeds and is clearly labelled.</li>
+<li><strong>No claim of completion without evidence.</strong> Each phase closes with what was built, what was verified, how to run it, and what remains open.</li>
+<li><strong>Security, accessibility, performance and responsiveness are requirements, not polish.</strong></li>
+</ul>
+<h3 id="13-what-done-looks-like">1.3 What "done" looks like</h3>
+<p>The success criteria in the SRS are the acceptance bar, and I would add four measurable ones:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Target for v1.0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Content accuracy</td>
+<td>Quran text byte-identical to the source, checksummed on import, immutable at runtime, admin edits impossible by design</td>
+</tr>
+<tr class="even">
+<td>Performance</td>
+<td>Largest Contentful Paint under 2.5 s on a mid-range phone over 4G; surah page interactive in under 3 s</td>
+</tr>
+<tr class="odd">
+<td>Accessibility</td>
+<td>WCAG 2.1 AA: contrast, keyboard operation, focus visibility, screen-reader labels on the player and the reader</td>
+</tr>
+<tr class="even">
+<td>Reliability</td>
+<td>Backups with a tested restore path, structured logs with request IDs, a health endpoint, and error monitoring</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-guiding-constraints">1.4 Guiding constraints</h3>
+<ol>
+<li>Arabic first. Every layout decision is made in RTL and then mirrored for LTR, not the other way round.</li>
+<li>Religious content is verified content. It is separated from user-generated content at the database level, reviewed before publishing, and never edited in place.</li>
+<li>User-submitted progress is a claim, not a fact. A competition result exists only after review; until then it has no effect on any ranking.</li>
+<li>The look is a first-class deliverable. A design system (tokens, type scale, components, motion) is built and reviewed before feature screens are built on it.</li>
+</ol>
+<hr />
+<h2 id="2-modules-and-features">2. Modules and features</h2>
+<p>Fifteen modules cover the whole SRS. The "Release" column follows your priority order, not the SRS version numbering; Q5 asks you to confirm that.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Module</th>
+<th>Main features</th>
+<th>SRS refs</th>
+<th>Release</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M01</td>
+<td>Platform shell and design system</td>
+<td>Layout, header and footer, navigation, language switch, theme switch, error and empty states, loading states, toasts, modal system</td>
+<td>FR-13</td>
+<td>R1</td>
+</tr>
+<tr class="even">
+<td>M02</td>
+<td>Home page</td>
+<td>Hero, verse of the day, continue-reading card, module entry points, reciter strip</td>
+<td>1.2, FR-08</td>
+<td>R1</td>
+</tr>
+<tr class="odd">
+<td>M03</td>
+<td>Quran reader</td>
+<td>Surah index with search and filters, ayah view with tashkeel, juz and hizb navigation, verse numbering, surah info, verse actions (play, favourite, copy link), font size control, last-read position, deep links to a verse</td>
+<td>FR-02</td>
+<td>R1</td>
+</tr>
+<tr class="even">
+<td>M04</td>
+<td>Audio recitation</td>
+<td>Reciter list and profiles, per-surah playback end to end, play and pause, seek, volume, previous and next surah, duration display, preferred reciter, mini player that survives navigation</td>
+<td>FR-03</td>
+<td>R1</td>
+</tr>
+<tr class="odd">
+<td>M05</td>
+<td>Hadith library</td>
+<td>Collections, books and chapters, hadith text with source, book, number and grade, search, favourite, share</td>
+<td>FR-05</td>
+<td>R1</td>
+</tr>
+<tr class="even">
+<td>M06</td>
+<td>Islamic image library</td>
+<td>Categories, grid browsing, search, lightbox, licence and credit per image, download where permitted, favourite</td>
+<td>FR-09</td>
+<td>R1</td>
+</tr>
+<tr class="odd">
+<td>M07</td>
+<td>Accounts and authentication</td>
+<td>Register, log in, log out, email verification, password reset, profile edit, password change, account deletion, session management</td>
+<td>FR-01</td>
+<td>R2</td>
+</tr>
+<tr class="even">
+<td>M08</td>
+<td>User dashboard</td>
+<td>Profile, reading progress, favourites, competitions, achievements, notifications, activity log</td>
+<td>FR-08</td>
+<td>R2</td>
+</tr>
+<tr class="odd">
+<td>M09</td>
+<td>Competitions</td>
+<td>Competition creation, types, rules, dates, registration, duplicate-registration prevention, progress and achievement submission, supervisor review, approve or reject, completion percentage, ranking, leaderboard, automatic close on end date, final results</td>
+<td>FR-07</td>
+<td>R3</td>
+</tr>
+<tr class="even">
+<td>M10</td>
+<td>Notifications</td>
+<td>In-app notifications for registration, review outcome, competition ending, results published; read and unread state; optional email</td>
+<td>FR-10</td>
+<td>R3</td>
+</tr>
+<tr class="odd">
+<td>M11</td>
+<td>Admin dashboard</td>
+<td>Users, roles and permissions, content management, competitions, participants and results, reciters and audio, hadith and azkar, images and categories, translations, audit log, content review queue</td>
+<td>FR-11</td>
+<td>R4</td>
+</tr>
+<tr class="even">
+<td>M12</td>
+<td>Tafsir</td>
+<td>Tafsir books, per-verse commentary, author and source, search inside tafsir, jump from verse to tafsir</td>
+<td>FR-04</td>
+<td>R4</td>
+</tr>
+<tr class="odd">
+<td>M13</td>
+<td>Azkar and duas</td>
+<td>Categories (morning, evening, prayer, sleep, general duas), source, repeat counter, favourites, completion tracking</td>
+<td>FR-06</td>
+<td>R4</td>
+</tr>
+<tr class="even">
+<td>M14</td>
+<td>Search</td>
+<td>Unified search across Quran, hadith, azkar, reciters, tafsir and images, with Arabic normalisation and English matching</td>
+<td>FR-12</td>
+<td>R4</td>
+</tr>
+<tr class="odd">
+<td>M15</td>
+<td>Platform services (cross-cutting)</td>
+<td>RBAC, audit logging, validation, rate limiting, structured logging, error handling, i18n, theming, backups, monitoring</td>
+<td>NFR-01 to NFR-07</td>
+<td>All</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-roles-and-permissions">2.1 Roles and permissions</h3>
+<p>Four roles are defined by the SRS. Permissions are modelled as granular strings attached to roles, so a fifth role can be added later without a code change.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Can do</th>
+<th>Cannot do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Guest</td>
+<td>Browse and read everything public, listen to audio, browse hadith and images, see competitions</td>
+<td>Save progress, register in competitions, keep favourites across devices</td>
+</tr>
+<tr class="even">
+<td>Registered user</td>
+<td>Everything a guest can do, plus profile, favourites, reading progress, competition registration and submissions, notifications, preferences</td>
+<td>Create or review content, see other users' data, see admin area</td>
+</tr>
+<tr class="odd">
+<td>Competition supervisor</td>
+<td>Create and manage competitions within granted permissions, review submissions, approve or reject, view participant progress, publish results</td>
+<td>Manage users, change Quran or hadith content, change system settings</td>
+</tr>
+<tr class="even">
+<td>Content manager</td>
+<td>Create and edit azkar, hadith, images, reciter and audio metadata; submit content for review; publish within granted scope</td>
+<td>Manage users, manage competitions, change system settings</td>
+</tr>
+<tr class="odd">
+<td>Super admin</td>
+<td>Everything: users, roles, permissions, content, competitions, settings, reports, audit log</td>
+<td>Nothing within the system, but every action is logged</td>
+</tr>
+</tbody>
+</table>
+<h2 id="two-rules-i-recommend-adding-because-the-srs-leaves-them-open-no-role-can-delete-an-audit-log-entry-and-content-published-by-a-content-manager-still-needs-a-second-pair-of-eyes-before-it-reaches-the-public-site-q3">Two rules I recommend adding, because the SRS leaves them open: no role can delete an audit log entry, and content published by a content manager still needs a second pair of eyes before it reaches the public site (Q3).</h2>
+<h2 id="3-missing-and-ambiguous-requirements">3. Missing and ambiguous requirements</h2>
+<p>The SRS is unusually complete for a student project, but it leaves a set of decisions open that change the architecture or carry legal weight. They are grouped below: first what we will decide ourselves unless you object, then the nine questions that need you.</p>
+<h3 id="31-decisions-we-propose">3.1 Decisions we propose</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Topic</th>
+<th>Proposal</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1</td>
+<td>Quran text edition</td>
+<td>Uthmanic Hafs script from Tanzil / King Fahd Complex, imported once, checksummed, stored read-only, served from static files with long cache headers</td>
+<td>Matches FR-02's special requirement that the text cannot be modified arbitrarily</td>
+</tr>
+<tr class="even">
+<td>P2</td>
+<td>Guest behaviour</td>
+<td>Guests get local favourites and a local reading position; on sign-up those merge into the account once</td>
+<td>Keeps the reader useful before login without a forced account wall</td>
+</tr>
+<tr class="odd">
+<td>P3</td>
+<td>State management</td>
+<td>TanStack Query for server state, small React Contexts for session, theme, locale and player</td>
+<td>The SRS says "appropriate state management"; Redux adds ceremony with no benefit for this shape of app</td>
+</tr>
+<tr class="even">
+<td>P4</td>
+<td>Search engine</td>
+<td>PostgreSQL full-text search with the Arabic configuration plus trigram similarity for partial words; a search index table maintained by triggers</td>
+<td>Avoids running a second service in v1 while still supporting FR-12</td>
+</tr>
+<tr class="odd">
+<td>P5</td>
+<td>Audio in v1</td>
+<td>Stream from the recitation CDNs with attribution; keep the URL building behind a single module so self-hosting later is a one-file change</td>
+<td>Self-hosting every surah for several reciters is tens of gigabytes; not needed to launch</td>
+</tr>
+<tr class="even">
+<td>P6</td>
+<td>Content workflow</td>
+<td>Content states: draft, in review, published, archived. Only published content is public. Quran text has no draft state because it is never edited</td>
+<td>Satisfies FR-11-11 and the brief's "require review before publishing religious content"</td>
+</tr>
+<tr class="odd">
+<td>P7</td>
+<td>Session storage</td>
+<td>Access token in memory, refresh token in an httpOnly, SameSite=Strict cookie with rotation</td>
+<td>Protects against token theft through XSS, which localStorage tokens allow</td>
+</tr>
+<tr class="even">
+<td>P8</td>
+<td>Language of content</td>
+<td>Interface fully bilingual. Content is bilingual where a licensed source exists (Quran translation, some hadith and tafsir); otherwise the Arabic is shown with a note</td>
+<td>Honest about what is translated instead of machine-translating scripture</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-nine-questions">3.2 Nine questions</h3>
+<p>Each has a default, so an unanswered question does not block the build. Answer in a line each, for example "Q1: Pickthall, Ibn Kathir and Muyassar".</p>
+<p><strong>Q1. English translation and tafsir sources (legal).</strong> Sahih International, which the SRS-era plan implies, is a copyrighted work owned by its publisher. So is the Muyassar tafsir's digital edition. For a public platform we should publish text we are allowed to publish. <em>Options:</em> (a) Pickthall or Yusuf Ali translation, both public domain, plus Ibn Kathir tafsir, public domain in Arabic; (b) keep Sahih International and Muyassar and obtain written permission, which we cannot do for you; (c) Arabic-only tafsir in v1 and add translation later. <em>Default: (a), with the source and licence recorded per entry and shown in the UI.</em></p>
+<p><strong>Q2. Audio: hosting and reciters.</strong> How many reciters at launch, and are we allowed to stream from the public archives? Streaming means the audio is served by a third party and could disappear; self-hosting means storage and bandwidth cost. <em>Default: four reciters at launch (Alafasy, Abdul Basit, Al-Husary, Al-Minshawi), streamed with attribution, self-hosted later if a reciter's permission requires it.</em></p>
+<p><strong>Q3. Who reviews religious content before it goes public?</strong> The SRS names a Content Reviewer role but not a person. This decides whether a content manager can publish alone or needs a second approval, and who signs off on hadith selections. <em>Default: content managers draft, the super admin (you) approves, every approval is written to the audit log. If you have a reviewer, name them and they get a dedicated role.</em></p>
+<p><strong>Q4. Competition verification and ranking.</strong> The SRS says rejected submissions never count and that ranking depends on competition type, but does not define the formulas or how a submission is proven. <em>Default formulas:</em> reading competition ranks by approved pages, ties broken by the earlier approval timestamp; memorisation ranks by approved juz, same tie-break; completion challenge ranks by the order in which full completion was approved; quiz ranks by score, ties by shortest time. Submissions carry an optional evidence link or note and are approved manually by a supervisor. No automatic verification of recitation in v1, which the SRS also excludes.</p>
+<p><strong>Q5. Release order.</strong> The SRS puts accounts, dashboard, competitions and admin in the MVP, and hadith, azkar, tafsir and images in version 2.0. Your priority is the opposite for hadith and images. I propose the re-sequenced roadmap in section 6: reader, audio, hadith and images first, accounts and competitions next. <em>Default: follow the roadmap in section 6 as written.</em></p>
+<p><strong>Q6. Email.</strong> Is email needed in v1? It is used for verification and password reset, and optionally for notifications. Without it, registration cannot verify addresses and password reset has no channel. <em>Default: yes, transactional email only, through a free-tier provider such as Resend, with a no-reply address on your domain. Verification is required before competing, not before reading.</em></p>
+<p><strong>Q7. Authentication extras.</strong> Do you want Google sign-in in v1, and should email verification be mandatory for every account? <em>Default: email and password only in v1, verification required before entering a competition, Google sign-in considered for v1.5.</em></p>
+<p><strong>Q8. Deployment, domain and scale.</strong> Where does this live when it is public, and roughly how many users do you expect in the first months? This decides free tiers versus paid, and whether we need Redis and a CDN. <em>Default: web on Vercel or Netlify, API on Render or Railway, PostgreSQL on Neon, a domain you own, sized for a few hundred users, all on free or low-cost tiers.</em></p>
+<p><strong>Q9. JavaScript or TypeScript.</strong> Your brief specifies JavaScript and the SRS lists JavaScript. TypeScript would catch a large class of errors in a codebase of this size, especially around the database and API boundaries. <em>Default: follow your brief, plain JavaScript with JSDoc types on the data layer and ESLint enforced. Say the word and I will use TypeScript instead; the folder structure is identical.</em></p>
+<h3 id="33-assumptions-we-will-proceed-with">3.3 Assumptions we will proceed with</h3>
+<ul>
+<li>One Quran script (Hafs) and one translation at launch; additional scripts and translations are a data change, not a code change.</li>
+<li>Arabic-Indic numerals in the Arabic interface, Latin numerals in English.</li>
+<li>Competitions are created by staff, not by users.</li>
+<li>The image library is curated by staff from licensed sources; user uploads are not part of v1.</li>
+<li>No payment, no advertising, no third-party analytics beyond privacy-friendly page counts.</li>
+<li>Hosting is a single region; the audience is primarily in Egypt and the wider Arabic-speaking world.</li>
+</ul>
+<hr />
+<h2 id="4-proposed-system-architecture">4. Proposed system architecture</h2>
+<h3 id="41-shape">4.1 Shape</h3>
+<p>A client-server application: a React single-page app talking to a stateless Express REST API over HTTPS, with PostgreSQL behind Prisma. Content that never changes at runtime (Quran text, recitation manifests) is generated once into static files and served through the CDN, so the API is never on the critical path for reading.</p>
+<pre><code>   Desktop / phone browser (Arabic RTL or English LTR)
+                    |
+                    v
+   +--------------------------------------+
+   |  React SPA (Vite)                    |
+   |  React Router, TanStack Query,       |
+   |  Context (session, theme, locale,    |
+   |  player), Tailwind design tokens     |
+   +------------------+-------------------+
+                      |  HTTPS, JSON, /api/v1
+                      v
+   +--------------------------------------+
+   |  Express API (Node.js)               |
+   |  route -&gt; controller -&gt; service -&gt;   |
+   |  repository -&gt; Prisma                |
+   |  JWT + RBAC, Zod validation, helmet, |
+   |  rate limit, audit log, pino         |
+   +---------+------------------+---------+
+             |                  |
+     Prisma  |                  |  presigned uploads (v1.5)
+             v                  v
+   +------------------+   +---------------------+
+   |  PostgreSQL 16   |   |  Object storage     |
+   |  content, users, |   |  images, future     |
+   |  competitions    |   |  audio              |
+   +------------------+   +---------------------+
+
+   Static delivery (CDN): Quran JSON, recitation URL manifests, bundled fonts, image files
+</code></pre>
+<h3 id="42-frontend">4.2 Frontend</h3>
+<ul>
+<li><strong>React 18 with Vite</strong>, JavaScript, Tailwind CSS, React Router, Axios.</li>
+<li><strong>Feature-based structure.</strong> Each domain (quran, audio, hadith, gallery, competitions, admin) owns its components, hooks and API calls. Shared visual primitives live in one place and are the only way to render a button, card, chip or modal.</li>
+<li><strong>Design tokens as the single source of colour and type.</strong> Semantic names (<code>bg-surface</code>, <code>text-ink-2</code>, <code>border-line</code>, <code>text-gold</code>) map to CSS variables that flip with the theme. No component hard-codes a hex value, which is what makes a second theme and a second language cheap.</li>
+<li><strong>Typography.</strong> A Quranic face for scripture with the leading it needs for tashkeel, a clean Arabic UI face, and a Latin display face for English headings. Fonts are self-hosted and subset, not loaded from a CDN at runtime.</li>
+<li><strong>RTL by construction.</strong> <code>dir</code> on the document, logical CSS properties (<code>margin-inline</code>, <code>inset-inline</code>) everywhere, no <code>left</code> or <code>right</code> in component CSS except for deliberate physical effects.</li>
+<li><strong>Data layer behind interfaces.</strong> Components never fetch a URL directly; they call a repository module. The bundled JSON data source of v1 is replaced by the API implementation later without touching a component.</li>
+<li><strong>Player as a single engine.</strong> One audio element owned by a provider, so playback continues across navigation, and the player bar and the reader both read the same state.</li>
+</ul>
+<h3 id="43-backend">4.3 Backend</h3>
+<ul>
+<li><strong>Layered Express:</strong> routes declare paths and middleware only; controllers parse input and shape responses; services hold business rules and transactions; repositories own Prisma queries. A rule like "a rejected submission never counts" lives in one service, not in five controllers.</li>
+<li><strong>Validation at the edge</strong> with Zod schemas shared by the request validator and the OpenAPI/Postman collection, so documentation cannot drift from behaviour.</li>
+<li><strong>Authentication:</strong> Argon2id password hashing, short-lived access JWT, refresh token in an httpOnly cookie with rotation and reuse detection, explicit logout that revokes the refresh token.</li>
+<li><strong>Authorisation:</strong> permission strings checked by middleware (<code>competition:review</code>, <code>content:publish</code>, <code>user:manage</code>), resolved from role at request time so a permission change takes effect immediately.</li>
+<li><strong>Audit log:</strong> every admin mutation writes an append-only record with actor, action, target, before and after values, IP and request ID.</li>
+<li><strong>Error handling:</strong> one error middleware, a stable error envelope, no stack traces in production, every unexpected error logged with its request ID.</li>
+</ul>
+<h3 id="44-api-conventions">4.4 API conventions</h3>
+<ul>
+<li>Base path <code>/api/v1</code>, JSON only, <code>snake_case</code> in payloads to match the database and <code>camelCase</code> in the frontend after mapping.</li>
+<li>Collections paginate with <code>?page=&amp;limit=</code> and return <code>{ data, meta: { page, limit, total } }</code>.</li>
+<li>Errors return <code>{ error: { code, message, details } }</code> with a machine-readable code such as <code>AUTH_INVALID_CREDENTIALS</code>.</li>
+<li>Public content endpoints send <code>ETag</code> and <code>Cache-Control</code> so the CDN absorbs repeat reads.</li>
+<li>Every endpoint in Appendix A is documented in a Postman collection generated from the route definitions.</li>
+</ul>
+<h3 id="45-security">4.5 Security</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Threat</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Credential theft</td>
+<td>Argon2id, rate-limited login, generic error messages, optional 2FA later</td>
+</tr>
+<tr class="even">
+<td>Token theft through XSS</td>
+<td>Access token in memory only, refresh token httpOnly and SameSite, strict CSP</td>
+</tr>
+<tr class="odd">
+<td>CSRF on cookie endpoints</td>
+<td>SameSite=Strict plus a double-submit token on the refresh endpoint</td>
+</tr>
+<tr class="even">
+<td>Privilege escalation</td>
+<td>Permission checks on the server for every mutation, never trusted from the client</td>
+</tr>
+<tr class="odd">
+<td>IDOR on submissions and profiles</td>
+<td>Ownership checks in the service layer, not just route guards</td>
+</tr>
+<tr class="even">
+<td>Abuse and scraping</td>
+<td>Per-IP and per-user rate limits, Cloudflare in front in production</td>
+</tr>
+<tr class="odd">
+<td>Malicious uploads</td>
+<td>Type and size validation, re-encoding images, no executable content served from the app domain</td>
+</tr>
+<tr class="even">
+<td>Content tampering</td>
+<td>Quran text immutable, seeded from a checksummed source, database role without update rights on that table</td>
+</tr>
+</tbody>
+</table>
+<h3 id="46-performance">4.6 Performance</h3>
+<ul>
+<li>Route-level code splitting; the reader, the audio library, the hadith library and the admin bundle load separately.</li>
+<li>Quran content split per surah, cached in the browser after first read, served with immutable cache headers.</li>
+<li>Images served as WebP with <code>srcset</code> and lazy loading below the fold.</li>
+<li>Fonts subset and preloaded, <code>font-display: swap</code>, no third-party font request.</li>
+<li>Budgets: under 200 KB of JavaScript on first load for the home page, under 2.5 s LCP on a mid-range Android phone over 4G.</li>
+</ul>
+<h3 id="47-accessibility">4.7 Accessibility</h3>
+<p>WCAG 2.1 AA as the target: contrast checked for both themes, full keyboard operation including the player, visible focus rings, labelled icon buttons, <code>aria-live</code> for playback and form errors, and a reading experience that respects the user's font size choice.</p>
+<h3 id="48-internationalisation">4.8 Internationalisation</h3>
+<p>A typed dictionary per language with identical key sets, so a missing translation fails at build time rather than showing an empty label. Numbers and dates formatted per locale. Language and theme are persisted per user, and for guests in local storage. Content language is a property of the record, not of the interface.</p>
+<h3 id="49-observability-and-operations">4.9 Observability and operations</h3>
+<p>Structured JSON logs with a request ID, a <code>/health</code> endpoint for uptime checks, nightly database backups with a documented restore procedure, and error monitoring. Every environment has its own <code>.env</code>, and <code>.env.example</code> documents each variable.</p>
+<h3 id="410-environments">4.10 Environments</h3>
+<p>Local (Docker Compose with PostgreSQL, seeded), staging (same code, separate database, used for review before each phase closes), production. Migrations run as a release step, never on server start.</p>
+<hr />
+<h2 id="5-proposed-folder-structure">5. Proposed folder structure</h2>
+<p>A monorepo with npm workspaces: one repository, two applications, shared configuration. This keeps the frontend and backend in step and lets a change to a shared enum land in one commit.</p>
+<pre><code>sakinah/
+├── apps/
+│   ├── web/                        # React + Vite frontend
+│   │   ├── public/
+│   │   │   ├── fonts/              # self-hosted Arabic and Latin faces
+│   │   │   ├── data/quran/         # generated Quran JSON, one file per surah
+│   │   │   ├── data/hadith/        # generated hadith JSON per collection
+│   │   │   └── data/images/        # generated image manifest
+│   │   └── src/
+│   │       ├── app/                # App.jsx, router.jsx, providers
+│   │       ├── components/
+│   │       │   ├── ui/             # Button, Card, Chip, Modal, StarNumber
+│   │       │   ├── layout/         # Header, Footer, PlayerBar, Shell
+│   │       │   └── icons/
+│   │       ├── features/           # one folder per domain
+│   │       │   ├── quran/          # SurahRail, AyahBlock, SurahHeader
+│   │       │   ├── audio/          # ReciterCard, SurahPicker
+│   │       │   ├── hadith/
+│   │       │   ├── gallery/
+│   │       │   ├── competitions/
+│   │       │   └── admin/
+│   │       ├── pages/              # one file per route, composition only
+│   │       ├── services/           # API clients, one per module
+│   │       ├── data/               # repository interfaces + implementations
+│   │       ├── providers/          # session, theme, locale, preferences, player
+│   │       ├── hooks/              # useAsync, useCopy, usePagination
+│   │       ├── i18n/               # dictionary.ar.js, dictionary.en.js, provider
+│   │       ├── styles/             # tokens.css, fonts.css, index.css
+│   │       └── lib/                # format, storage, arabic normalisation, cn
+│   │
+│   └── api/                        # Express backend
+│       ├── prisma/
+│       │   ├── schema.prisma
+│       │   ├── migrations/
+│       │   └── seed/               # users, roles, quran import, sample data
+│       └── src/
+│           ├── config/             # env schema, constants, logger
+│           ├── modules/            # one folder per domain
+│           │   ├── auth/           # routes, controller, service, schema
+│           │   ├── users/
+│           │   ├── quran/
+│           │   ├── audio/
+│           │   ├── hadith/
+│           │   ├── azkar/
+│           │   ├── gallery/
+│           │   ├── competitions/
+│           │   ├── notifications/
+│           │   ├── search/
+│           │   └── admin/
+│           ├── middleware/         # auth, rbac, validate, rateLimit, audit, error
+│           ├── db/                 # prisma client, transactions
+│           ├── utils/              # pagination, response, errors, hashing
+│           ├── app.js              # express app wiring
+│           └── server.js           # http listener, graceful shutdown
+│
+├── packages/
+│   └── shared/                     # enums, permission names, validation schemas
+│
+├── scripts/                        # one-off data importers (quran, hadith, images)
+├── docs/                           # SRS, architecture, API, ERD, runbook
+├── .env.example
+├── docker-compose.yml              # local PostgreSQL
+└── package.json                    # workspaces, root scripts
+</code></pre>
+<h3 id="51-where-a-new-feature-goes">5.1 Where a new feature goes</h3>
+<p>The rule is: pages compose, features own behaviour, <code>services</code> talk to the network, <code>data</code> talks to the source, <code>ui</code> knows nothing about domains.</p>
+<table>
+<thead>
+<tr class="header">
+<th>I want to add...</th>
+<th>Touch these</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A new page at <code>/tafsir</code></td>
+<td><code>pages/TafsirPage.jsx</code>, a route in <code>app/router.jsx</code>, a nav entry in <code>components/layout/Header.jsx</code>, strings in both dictionaries</td>
+</tr>
+<tr class="even">
+<td>A new domain (for example azkar)</td>
+<td><code>features/azkar/</code>, <code>services/azkarApi.js</code>, <code>data/azkar/</code>, backend <code>modules/azkar/</code></td>
+</tr>
+<tr class="odd">
+<td>A new reusable visual element</td>
+<td><code>components/ui/</code>, styled only from tokens, no domain imports</td>
+</tr>
+<tr class="even">
+<td>A new colour or type size</td>
+<td><code>styles/tokens.css</code> only, then it is available everywhere</td>
+</tr>
+<tr class="odd">
+<td>A new API endpoint</td>
+<td>backend <code>modules/&lt;domain&gt;/routes.js</code>, <code>controller.js</code>, <code>service.js</code>, <code>schema.js</code>, plus an entry in the Postman collection</td>
+</tr>
+<tr class="even">
+<td>A new database field</td>
+<td><code>prisma/schema.prisma</code>, a migration, the module's service, and the matching TypeScript-free JSDoc type in <code>data/types.js</code></td>
+</tr>
+<tr class="odd">
+<td>A new string in the interface</td>
+<td><code>i18n/dictionary.ar.js</code> and <code>i18n/dictionary.en.js</code>, same key, or the build fails</td>
+</tr>
+<tr class="even">
+<td>A new permission</td>
+<td><code>packages/shared/permissions.js</code>, a role seed, a check in the route middleware</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-development-roadmap">6. Development roadmap</h2>
+<p>Eleven phases. Each one closes with a review gate: what was built, the files created and changed, how to run and test it, and what is still open. Nothing moves to the next phase until you approve the current one.</p>
+<p>The order reflects your priorities: the design system comes first so the look is settled before features exist, then the ayat, then per-surah audio, then the hadith and image libraries, then accounts and competitions.</p>
+<p>Estimates assume roughly four focused hours a day.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Goal</th>
+<th>Key work</th>
+<th>Exit criteria</th>
+<th>Est.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>Analysis (this document)</td>
+<td>SRS review, ambiguities, architecture, roadmap, ERD, sources</td>
+<td>Your approval</td>
+<td>done</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Design system and app shell</td>
+<td>Tokens (colour, type, spacing, radius, elevation), light and dark themes, bilingual typography, component library (button, card, chip, modal, input, star numeral, ornament), header and footer, language and theme switch, empty, loading and error states, responsive breakpoints, home page composition</td>
+<td>Every component exists in both themes and both directions, reviewed on phone, tablet and desktop before feature work starts</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>Quran reader (ayat)</td>
+<td>Quran data import with checksums, surah index with search and filters, ayah view with tashkeel and verse numbering, juz and hizb navigation, surah header with metadata, verse actions, font size control, last-read position, deep links</td>
+<td>All 114 surahs render correctly in both languages, text verified against the source, reading position survives a reload</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Audio recitation (per surah)</td>
+<td>Reciter list and profiles, whole-surah playback, player bar with seek, volume, previous and next, preferred reciter, playback that survives navigation, error states for a missing file</td>
+<td>Every surah plays end to end for every launch reciter, on phone and desktop, with no broken control</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>Hadith library</td>
+<td>Collections, books and chapters, hadith cards with source, book, number and grade, section filtering, search, favourite and share</td>
+<td>Browse from collection to a single hadith in three taps, search returns within a second, grades display with their authority</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Islamic image library</td>
+<td>Categories, responsive masonry or grid, lightbox with credit and licence, download where permitted, search, favourites</td>
+<td>30 or more licensed images across five categories, every image shows its credit and licence, grid stays fast on mobile</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Accounts, dashboard, saved data</td>
+<td>Register, log in, log out, verification, password reset, profile, favourites, reading progress, session handling, guest-to-account merge</td>
+<td>A guest's favourites and position survive sign-up, sessions expire correctly, protected routes redirect cleanly</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>Competitions, leaderboard, notifications</td>
+<td>Competition CRUD for staff, registration, submissions, supervisor review, approve and reject, ranking per type, leaderboard, automatic close, in-app notifications</td>
+<td>A full competition runs from creation to published results with rejected submissions excluded from ranking</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Admin dashboard</td>
+<td>Users, roles and permissions, content management with review workflow, competitions and participants, reciters and audio, hadith and azkar, images and categories, reports, audit log viewer</td>
+<td>Every admin action is permission-checked on the server and appears in the audit log with actor and before/after values</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>Tafsir, azkar, unified search</td>
+<td>Tafsir books and per-verse commentary, azkar categories with counters, one search across Quran, hadith, azkar, reciters, tafsir and images with Arabic normalisation</td>
+<td>Search finds an Arabic verse typed without diacritics, tafsir opens from a verse, azkar counters persist</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>Testing, security, accessibility, performance</td>
+<td>Unit and integration tests on the service layer, API tests in Postman, permission matrix tests, keyboard and screen-reader pass, Lighthouse budget, load test on the reader</td>
+<td>Documented test report, no high-severity finding open, accessibility and performance budgets met</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>Deployment and handover</td>
+<td>Production environments, migrations, backups and a restore drill, domain and HTTPS, monitoring and alerts, API documentation, admin guide</td>
+<td>Live URL, documented runbook, and a restore performed once from a backup</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total:</strong> about 80 focused working days, delivered phase by phase with a review after each.</p>
+<p>Two notes on sequencing. Phase 1 is deliberately visual only: it produces the design language and a finished home page so you can judge the look before a single feature screen is built, which is exactly the thing you said matters most. And phases 2 to 5 are ordered ayat, audio, hadith, images, so the four parts you named are all live before accounts exist.</p>
+<hr />
+<h2 id="7-database-erd-proposal">7. Database ERD proposal</h2>
+<p>Twenty-four entities in five groups. The SRS names most of them; the additions are tokens, review workflow, and the separation between a submission and a reviewed result.</p>
+<h3 id="71-identity-and-access">7.1 Identity and access</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Entity</th>
+<th>Key fields</th>
+<th>Relations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>User</td>
+<td>id, full_name, email (unique), password_hash, avatar_url, preferred_language, theme, status, email_verified_at, created_at, updated_at</td>
+<td>1-n RefreshToken, Favorite, ReadingProgress, CompetitionRegistration, Notification; n-n Role</td>
+</tr>
+<tr class="even">
+<td>Role</td>
+<td>id, name (unique), label_ar, label_en, is_system</td>
+<td>n-n User, n-n Permission</td>
+</tr>
+<tr class="odd">
+<td>Permission</td>
+<td>id, key (unique, e.g. <code>competition:review</code>), label_ar, label_en</td>
+<td>n-n Role</td>
+</tr>
+<tr class="even">
+<td>RefreshToken</td>
+<td>id, user_id, token_hash, expires_at, revoked_at, user_agent, ip</td>
+<td>n-1 User</td>
+</tr>
+<tr class="odd">
+<td>PasswordResetToken</td>
+<td>id, user_id, token_hash, expires_at, used_at</td>
+<td>n-1 User</td>
+</tr>
+<tr class="even">
+<td>EmailVerificationToken</td>
+<td>id, user_id, token_hash, expires_at, used_at</td>
+<td>n-1 User</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-quran-and-recitation-content-read-only-at-runtime">7.2 Quran and recitation content (read-only at runtime)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Entity</th>
+<th>Key fields</th>
+<th>Relations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Surah</td>
+<td>id, number (unique 1-114), name_ar, name_en, translation_en, revelation_type, ayah_count, first_juz, page_start, page_end</td>
+<td>1-n Ayah</td>
+</tr>
+<tr class="even">
+<td>Ayah</td>
+<td>id, surah_id, number_in_surah, global_number (unique), text_uthmani, text_simple, translation, juz, hizb_quarter, page, sajda</td>
+<td>n-1 Surah; 1-n TafsirEntry, Favorite, ReadingProgress</td>
+</tr>
+<tr class="odd">
+<td>Reciter</td>
+<td>id, slug, name_ar, name_en, origin_ar, origin_en, bio_ar, bio_en, image_url, sort_order, is_active</td>
+<td>1-n RecitationAudio</td>
+</tr>
+<tr class="even">
+<td>RecitationAudio</td>
+<td>id, reciter_id, surah_id, url, duration_seconds, bitrate, source, license_note</td>
+<td>n-1 Reciter, Surah</td>
+</tr>
+<tr class="odd">
+<td>TafsirBook</td>
+<td>id, slug, name_ar, name_en, author_ar, author_en, language, license_note, is_published</td>
+<td>1-n TafsirEntry</td>
+</tr>
+<tr class="even">
+<td>TafsirEntry</td>
+<td>id, book_id, ayah_id, text, source_ref, review_status</td>
+<td>n-1 TafsirBook, Ayah</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-hadith-azkar-and-media">7.3 Hadith, azkar and media</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Entity</th>
+<th>Key fields</th>
+<th>Relations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HadithCollection</td>
+<td>id, slug, name_ar, name_en, author_ar, hadith_count, license_note, is_published</td>
+<td>1-n HadithBook</td>
+</tr>
+<tr class="even">
+<td>HadithBook</td>
+<td>id, collection_id, number, name_ar, name_en, hadith_count</td>
+<td>n-1 HadithCollection; 1-n Hadith</td>
+</tr>
+<tr class="odd">
+<td>Hadith</td>
+<td>id, book_id, number_in_book, text_ar, text_en, narrator, grade, grade_by, reference, review_status</td>
+<td>n-1 HadithBook; 1-n Favorite</td>
+</tr>
+<tr class="even">
+<td>AzkarCategory</td>
+<td>id, slug, name_ar, name_en, sort_order</td>
+<td>1-n Zikr</td>
+</tr>
+<tr class="odd">
+<td>Zikr</td>
+<td>id, category_id, text_ar, translation_en, repeat_count, source, virtue, review_status</td>
+<td>n-1 AzkarCategory</td>
+</tr>
+<tr class="even">
+<td>MediaCategory</td>
+<td>id, slug, name_ar, name_en, sort_order</td>
+<td>1-n Media</td>
+</tr>
+<tr class="odd">
+<td>Media</td>
+<td>id, category_id, title_ar, title_en, url, thumb_url, width, height, credit, license, license_url, source_url, is_published</td>
+<td>n-1 MediaCategory; 1-n Favorite</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-user-activity">7.4 User activity</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Entity</th>
+<th>Key fields</th>
+<th>Relations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Favorite</td>
+<td>id, user_id, target_type (ayah, hadith, zikr, media), target_id, created_at. Unique on (user_id, target_type, target_id)</td>
+<td>n-1 User</td>
+</tr>
+<tr class="even">
+<td>ReadingProgress</td>
+<td>id, user_id, surah_id, ayah_id, juz, updated_at. Unique on (user_id) for the current position, with a history table if per-day streaks are wanted later</td>
+<td>n-1 User, Surah, Ayah</td>
+</tr>
+<tr class="odd">
+<td>Achievement</td>
+<td>id, slug, name_ar, name_en, description_ar, description_en, icon</td>
+<td>1-n UserAchievement</td>
+</tr>
+<tr class="even">
+<td>UserAchievement</td>
+<td>id, user_id, achievement_id, awarded_at. Unique on (user_id, achievement_id)</td>
+<td>n-1 User, Achievement</td>
+</tr>
+<tr class="odd">
+<td>Notification</td>
+<td>id, user_id, type, title_ar, title_en, body_ar, body_en, link, read_at, created_at</td>
+<td>n-1 User</td>
+</tr>
+</tbody>
+</table>
+<h3 id="75-competitions-and-operations">7.5 Competitions and operations</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Entity</th>
+<th>Key fields</th>
+<th>Relations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Competition</td>
+<td>id, slug, title_ar, title_en, description_ar, description_en, type (reading, memorisation, completion, quiz), rules_ar, rules_en, starts_at, ends_at, status (draft, published, running, closed, results), created_by</td>
+<td>1-n CompetitionRegistration, Submission; n-1 User</td>
+</tr>
+<tr class="even">
+<td>CompetitionRegistration</td>
+<td>id, competition_id, user_id, registered_at, status. Unique on (competition_id, user_id) to block duplicates</td>
+<td>n-1 Competition, User</td>
+</tr>
+<tr class="odd">
+<td>Submission</td>
+<td>id, registration_id, amount (pages, juz, score), evidence_url, note, submitted_at, status (pending, approved, rejected)</td>
+<td>n-1 CompetitionRegistration; 1-n SubmissionReview</td>
+</tr>
+<tr class="even">
+<td>SubmissionReview</td>
+<td>id, submission_id, reviewer_id, decision, reason, reviewed_at</td>
+<td>n-1 Submission, User</td>
+</tr>
+<tr class="odd">
+<td>CompetitionResult</td>
+<td>id, competition_id, user_id, rank, score, approved_units, finalised_at. Unique on (competition_id, user_id)</td>
+<td>n-1 Competition, User</td>
+</tr>
+<tr class="even">
+<td>AuditLog</td>
+<td>id, actor_id, action, entity, entity_id, before (jsonb), after (jsonb), ip, request_id, created_at. Append only</td>
+<td>n-1 User</td>
+</tr>
+<tr class="odd">
+<td>Setting</td>
+<td>key (unique), value (jsonb), updated_at</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h3 id="76-rules-the-schema-enforces">7.6 Rules the schema enforces</h3>
+<ul>
+<li><strong>Quran text cannot drift.</strong> <code>Ayah.text_uthmani</code> is written only by the import script. The API user has no update grant on the table, and every import is checksummed against the source.</li>
+<li><strong>No duplicate registration.</strong> A unique constraint on <code>(competition_id, user_id)</code> makes FR-07-07 impossible to violate, whatever the client sends.</li>
+<li><strong>Rejected never counts.</strong> Ranking queries join on <code>status = 'approved'</code> only, and <code>CompetitionResult</code> is written once, at close, by a single service function inside a transaction.</li>
+<li><strong>Ranking is reproducible.</strong> A materialised view computes standings from approved submissions with the tie-break rules; it is refreshed when a review is approved and once at close, so the leaderboard is a read, not a calculation per request.</li>
+<li><strong>Nothing is silently deleted.</strong> User-facing deletes are soft deletes; audit rows are never updated or removed.</li>
+<li><strong>Every list is indexed.</strong> <code>(surah_id, number_in_surah)</code>, <code>(user_id, created_at)</code> on notifications, <code>(competition_id, status)</code> on submissions, and a GIN index on the search vector.</li>
+</ul>
+<h3 id="77-prisma-sketch-core-models-proposal-only">7.7 Prisma sketch (core models, proposal only)</h3>
+<pre class="prisma"><code>model User {
+  id            String   @id @default(cuid())
+  fullName      String   @map(&quot;full_name&quot;)
+  email         String   @unique
+  passwordHash  String   @map(&quot;password_hash&quot;)
+  language      String   @default(&quot;ar&quot;)
+  theme         String   @default(&quot;light&quot;)
+  status        String   @default(&quot;active&quot;)
+  emailVerified DateTime? @map(&quot;email_verified_at&quot;)
+  createdAt     DateTime @default(now()) @map(&quot;created_at&quot;)
+  roles         Role[]
+  favourites    Favorite[]
+  progress      ReadingProgress?
+  registrations CompetitionRegistration[]
+  submissions   Submission[] @relation(&quot;submitted_by&quot;)
+  reviews       SubmissionReview[] @relation(&quot;reviewed_by&quot;)
+  @@map(&quot;users&quot;)
+}
+
+model Competition {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  titleAr     String   @map(&quot;title_ar&quot;)
+  titleEn     String   @map(&quot;title_en&quot;)
+  type        CompetitionType
+  startsAt    DateTime @map(&quot;starts_at&quot;)
+  endsAt      DateTime @map(&quot;ends_at&quot;)
+  status      CompetitionStatus @default(DRAFT)
+  registrations CompetitionRegistration[]
+  results     CompetitionResult[]
+  @@index([status, endsAt])
+  @@map(&quot;competitions&quot;)
+}
+
+model Submission {
+  id             String   @id @default(cuid())
+  registrationId String   @map(&quot;registration_id&quot;)
+  amount         Int
+  evidenceUrl    String?  @map(&quot;evidence_url&quot;)
+  status         SubmissionStatus @default(PENDING)
+  submittedAt    DateTime @default(now()) @map(&quot;submitted_at&quot;)
+  registration   CompetitionRegistration @relation(fields: [registrationId], references: [id])
+  reviews        SubmissionReview[]
+  @@index([registrationId, status])
+  @@map(&quot;submissions&quot;)
+}
+
+model Ayah {
+  id            Int    @id @default(autoincrement())
+  surahId       Int    @map(&quot;surah_id&quot;)
+  numberInSurah Int    @map(&quot;number_in_surah&quot;)
+  globalNumber  Int    @unique @map(&quot;global_number&quot;)
+  textUthmani   String @map(&quot;text_uthmani&quot;)
+  translation   String
+  juz           Int
+  page          Int
+  surah         Surah  @relation(fields: [surahId], references: [id])
+  @@unique([surahId, numberInSurah])
+  @@map(&quot;ayahs&quot;)
+}
+</code></pre>
+<hr />
+<h2 id="8-external-apis-and-data-sources">8. External APIs and data sources</h2>
+<p>Everything below was chosen for three properties: it is documented, it is licensed for public use, and it can be replaced behind one module if the terms change.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Need</th>
+<th>Source</th>
+<th>What we get</th>
+<th>Licence and terms</th>
+<th>Action required</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quran text (Uthmanic, Hafs)</td>
+<td>Tanzil Quran text, mirrored by Al Quran Cloud</td>
+<td>Verse text with full tashkeel, surah metadata, juz, page, hizb</td>
+<td>Tanzil terms: verbatim use, no modification, attribution</td>
+<td>Store source and retrieval date, checksum on import, attribution in the footer</td>
+<td>Low</td>
+</tr>
+<tr class="even">
+<td>English translation</td>
+<td>Pickthall or Yusuf Ali (public domain); Sahih International is copyrighted</td>
+<td>Verse-level English</td>
+<td>Public domain for Pickthall and Yusuf Ali; Sahih International needs permission</td>
+<td>Confirm the choice (Q1) and record the licence per edition</td>
+<td>Medium until Q1 is answered</td>
+</tr>
+<tr class="odd">
+<td>Tafsir</td>
+<td>Ibn Kathir (Arabic, public domain); Muyassar (copyrighted edition)</td>
+<td>Commentary per verse</td>
+<td>Original works are public domain; modern translations and digital editions are not</td>
+<td>Confirm books (Q1), record licence per book, publish only cleared books</td>
+<td>Medium</td>
+</tr>
+<tr class="even">
+<td>Audio, whole surah</td>
+<td>mp3quran.net and its CDN</td>
+<td>One file per surah per reciter</td>
+<td>Free API; recordings distributed for listening; attribution expected</td>
+<td>Confirm reciters (Q2), credit reciters and the archive</td>
+<td>Medium</td>
+</tr>
+<tr class="odd">
+<td>Audio, single ayah</td>
+<td>everyayah.com</td>
+<td>One file per verse</td>
+<td>Free for non-commercial use, attribution</td>
+<td>Ask before any commercial use; keep behind the same audio module</td>
+<td>Low</td>
+</tr>
+<tr class="even">
+<td>Hadith</td>
+<td>hadith-api (fawazahmed0), a public mirror</td>
+<td>Arabic text, English translation, book structure, grades</td>
+<td>Repository is permissively licensed; the underlying collection data originates from sunnah.com, whose terms restrict bulk reuse</td>
+<td>Confirm the mirror is acceptable for a public launch; prefer a licensed or self-reviewed dataset for production</td>
+<td>Medium</td>
+</tr>
+<tr class="odd">
+<td>Azkar and duas</td>
+<td>Hisn al-Muslim collections published as open JSON</td>
+<td>Categories, texts, repeat counts, sources</td>
+<td>Varies per edition; the compiled text is widely redistributed</td>
+<td>Verify the specific edition before publishing</td>
+<td>Medium</td>
+</tr>
+<tr class="even">
+<td>Islamic images</td>
+<td>Wikimedia Commons, with per-file licence metadata; Unsplash for textures</td>
+<td>Photos of mosques, calligraphy, ornament, manuscripts</td>
+<td>Per file: CC0, public domain, CC BY or CC BY-SA; attribution required for the last two</td>
+<td>Store credit, licence and source URL per image and display them in the lightbox</td>
+<td>Low</td>
+</tr>
+<tr class="odd">
+<td>Fonts</td>
+<td>Amiri, IBM Plex Sans Arabic, Noto Naskh (SIL OFL); KFGQPC Uthmanic Hafs (King Fahd Complex)</td>
+<td>Quranic and UI typefaces</td>
+<td>OFL permits embedding and self-hosting; KFGQPC terms permit free distribution of the mushaf font</td>
+<td>Bundle the files, keep the OFL notice, verify the KFGQPC redistribution terms</td>
+<td>Low</td>
+</tr>
+<tr class="even">
+<td>Transactional email</td>
+<td>Resend or equivalent</td>
+<td>Verification, password reset, notifications</td>
+<td>Free tier covers early volume; requires a domain with SPF and DKIM</td>
+<td>Buy the domain, verify it with the provider</td>
+<td>Low</td>
+</tr>
+<tr class="odd">
+<td>Hosting</td>
+<td>Vercel or Netlify (web), Render or Railway (API), Neon (PostgreSQL)</td>
+<td>Deployment, TLS, backups</td>
+<td>Free or low-cost tiers</td>
+<td>Confirm the target (Q8)</td>
+<td>Low</td>
+</tr>
+<tr class="even">
+<td>Object storage (v1.5)</td>
+<td>Cloudflare R2 or S3-compatible</td>
+<td>Uploaded images, self-hosted audio</td>
+<td>Pay per use, generous free tier on R2</td>
+<td>Only if we self-host media</td>
+<td>Low</td>
+</tr>
+<tr class="odd">
+<td>Error monitoring</td>
+<td>Sentry free tier</td>
+<td>Runtime errors with stack traces and request IDs</td>
+<td>Free for small projects</td>
+<td>Optional, recommended before launch</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<h3 id="81-licensing-rules-we-will-follow">8.1 Licensing rules we will follow</h3>
+<ol>
+<li>Every imported content row stores its source, retrieval date and licence note. The admin area shows that note next to the record.</li>
+<li>The public site has a credits page listing each source, its licence and a link, and the footer links to it.</li>
+<li>Images show credit and licence in the lightbox, which is what CC BY and CC BY-SA require.</li>
+<li>No scraping of sites whose terms forbid it. Where a dataset's provenance is unclear, it is replaced before launch, not after.</li>
+<li>Quran text is imported once and never edited. A change means a new import with a new checksum, reviewed by a human.</li>
+<li>Anything requiring permission that we do not have is either removed or replaced with a public-domain alternative before the site is public.</li>
+</ol>
+<hr />
+<h2 id="appendix-a-proposed-api-surface">Appendix A. Proposed API surface</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Endpoints</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Auth</td>
+<td><code>POST /auth/register</code>, <code>POST /auth/login</code>, <code>POST /auth/refresh</code>, <code>POST /auth/logout</code>, <code>POST /auth/verify-email</code>, <code>POST /auth/forgot-password</code>, <code>POST /auth/reset-password</code>, <code>GET /auth/me</code></td>
+</tr>
+<tr class="even">
+<td>Users</td>
+<td><code>GET /users/me</code>, <code>PATCH /users/me</code>, <code>PATCH /users/me/password</code>, <code>DELETE /users/me</code>, <code>GET /users/me/favourites</code>, <code>POST /users/me/favourites</code>, <code>DELETE /users/me/favourites/:id</code>, <code>GET /users/me/progress</code>, <code>PUT /users/me/progress</code></td>
+</tr>
+<tr class="odd">
+<td>Quran</td>
+<td><code>GET /quran/surahs</code>, <code>GET /quran/surahs/:number</code>, <code>GET /quran/surahs/:number/ayahs?page=</code>, <code>GET /quran/ayahs/:id</code>, <code>GET /quran/search?q=</code></td>
+</tr>
+<tr class="even">
+<td>Audio</td>
+<td><code>GET /audio/reciters</code>, <code>GET /audio/reciters/:slug</code>, <code>GET /audio/reciters/:slug/surahs/:number</code></td>
+</tr>
+<tr class="odd">
+<td>Tafsir</td>
+<td><code>GET /tafsir/books</code>, <code>GET /tafsir/books/:slug/ayahs/:ayahId</code>, <code>GET /tafsir/search?q=</code></td>
+</tr>
+<tr class="even">
+<td>Hadith</td>
+<td><code>GET /hadith/collections</code>, <code>GET /hadith/collections/:slug</code>, <code>GET /hadith/collections/:slug/books/:bookNumber</code>, <code>GET /hadith/search?q=</code></td>
+</tr>
+<tr class="odd">
+<td>Azkar</td>
+<td><code>GET /azkar/categories</code>, <code>GET /azkar/categories/:slug</code></td>
+</tr>
+<tr class="even">
+<td>Gallery</td>
+<td><code>GET /gallery/categories</code>, <code>GET /gallery/images?category=&amp;page=</code></td>
+</tr>
+<tr class="odd">
+<td>Competitions</td>
+<td><code>GET /competitions</code>, <code>GET /competitions/:slug</code>, <code>POST /competitions/:slug/register</code>, <code>GET /competitions/:slug/leaderboard</code>, <code>POST /competitions/:slug/submissions</code>, <code>GET /competitions/:slug/my-progress</code></td>
+</tr>
+<tr class="even">
+<td>Notifications</td>
+<td><code>GET /notifications</code>, <code>PATCH /notifications/:id/read</code>, <code>POST /notifications/read-all</code></td>
+</tr>
+<tr class="odd">
+<td>Admin</td>
+<td><code>GET /admin/stats</code>, <code>GET/POST/PATCH /admin/users</code>, <code>GET/POST/PATCH /admin/roles</code>, <code>GET/POST/PATCH /admin/competitions</code>, <code>GET /admin/submissions?status=</code>, <code>PATCH /admin/submissions/:id/review</code>, <code>GET/POST/PATCH /admin/reciters</code>, <code>GET/POST/PATCH /admin/hadith</code>, <code>GET/POST/PATCH /admin/azkar</code>, <code>GET/POST/PATCH /admin/media</code>, <code>GET /admin/audit-logs</code>, <code>GET /admin/content-review</code></td>
+</tr>
+<tr class="even">
+<td>System</td>
+<td><code>GET /health</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="appendix-b-design-system-seed">Appendix B. Design system seed</h2>
+<p>The visual language, stated here so you can correct it before Phase 1 builds it.</p>
+<p><strong>Direction.</strong> A manuscript feeling, not a mosque-decoration feeling: warm parchment in light mode, deep green-black in dark mode, thin gold hairlines, an eight-point star used as a numeral marker, generous white space, and typography that carries the design. No clip-art crescents, no busy backgrounds.</p>
+<p><strong>Colour tokens, light theme.</strong> Background <code>#F6F1E6</code>, surface <code>#FFFCF5</code>, inset <code>#F2EBDC</code>, hairline <code>#E3D8C1</code>, text <code>#14231E</code>, secondary text <code>#3C4C45</code>, muted <code>#6E7C74</code>, brand emerald <code>#0E3B31</code>, gold <code>#9A7326</code>, gold tint <code>#F0E5CB</code>.</p>
+<p><strong>Colour tokens, dark theme.</strong> Background <code>#07100E</code>, surface <code>#0D1A17</code>, inset <code>#12221E</code>, hairline <code>#1E302B</code>, text <code>#F0EADC</code>, secondary <code>#BCB9AC</code>, muted <code>#86938C</code>, brand <code>#1B5E4F</code>, gold <code>#D8B877</code>.</p>
+<p><strong>Type.</strong> Amiri Quran for scripture, sized by the reader and never letter-spaced; IBM Plex Sans Arabic for interface text in both languages; Cormorant Garamond for English display headings; Amiri for Arabic display headings. All self-hosted, all subset.</p>
+<p><strong>Scale.</strong> Hero 3.6 to 7.5 rem (clamp), display 2.1 to 3.25 rem, title 1.45 to 1.9 rem, body 1 rem at 1.75 line height, Quranic text 1.4 to 3.4 rem at 2.35 line height.</p>
+<p><strong>Shape and depth.</strong> Radii 4, 8, 12, 18, 26, 34 px. Two shadows only: a soft card lift and a floating bar. Borders carry most of the structure, not shadows.</p>
+<p><strong>Components for Phase 1.</strong> Button (primary, secondary, ghost, gold), icon button, card, chip, filter group, input, select, modal and sheet, star numeral, ornament divider, section heading, empty state, loading skeleton, error state, toast, player bar.</p>
+<p><strong>Motion.</strong> Short and calm: 150 to 250 ms, ease-out, no bouncing, nothing that distracts during reading. Reduced-motion respected.</p>
+<hr />
+<h2 id="what-happens-next">What happens next</h2>
+<ol>
+<li>You answer the nine questions in section 3.2, or approve the defaults.</li>
+<li>You approve or correct the roadmap order in section 6 and the ERD in section 7.</li>
+<li>Phase 1 starts: the design system and the app shell, delivered with screenshots in both themes and both languages for your review before any feature screen is built.</li>
+</ol>
+<p>Nothing in this document is implementation. It commits to no code, no library choice and no screen until you approve it.</p>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/*
+ * ============================================================================
+ * SAKINAH — design tokens
+ * ============================================================================
+ * Every raw value in the design system lives here: colour, type, radius,
+ * elevation. Components never hard-code a hex value; they use the semantic
+ * names below through Tailwind utilities (bg-surface, text-ink-2, ...), which
+ * are declared in src/styles/index.css.
+ *
+ * Two themes: the light "parchment" theme on :root, and the dark "night"
+ * theme on .dark (toggled on <html> by ThemeProvider).
+ * ============================================================================
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Surfaces and lines --------------------------------------------- */
+  --c-bg: #f6f1e6;
+  --c-bg-soft: #efe8d9;
+  --c-surface: #fffcf5;
+  --c-surface-2: #f2ebdc;
+  --c-line: #e3d8c1;
+  --c-line-strong: #cdbe9f;
+
+  /* ---- Text ------------------------------------------------------------ */
+  --c-ink: #14231e;
+  --c-ink-2: #3c4c45;
+  --c-ink-3: #6e7c74;
+
+  /* ---- Brand: deep emerald -------------------------------------------- */
+  --c-brand: #0e3b31;
+  --c-brand-2: #17564a;
+  --c-brand-ink: #fbf7ec;
+
+  /* ---- Accent: muted gold --------------------------------------------- */
+  --c-gold: #9a7326;
+  --c-gold-2: #c6a34a;
+  --c-gold-soft: #f0e5cb;
+  --c-ring: #9a7326;
+  --c-danger: #a5321f;
+
+  /* ---- Type families --------------------------------------------------- */
+  --display-family: 'Amiri', 'Cormorant Garamond', serif;
+
+  /* ---- Elevation ------------------------------------------------------- */
+  --shadow-soft: 0 1px 2px rgba(20, 35, 30, 0.05), 0 10px 26px -14px rgba(20, 35, 30, 0.2);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 20px 44px -32px rgba(20, 35, 30, 0.45);
+  --shadow-float: 0 26px 64px -28px rgba(6, 20, 16, 0.5);
+
+  /* ---- Decoration ------------------------------------------------------ */
+  --hero-glow: radial-gradient(120% 90% at 50% 0%, rgba(198, 163, 74, 0.22) 0%, rgba(198, 163, 74, 0) 62%);
+  --pattern-ink: rgba(154, 115, 38, 0.5);
+}
+
+/* English display headings use the Latin face. */
+html[lang='en'] {
+  --display-family: 'Cormorant Garamond', 'Amiri', serif;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --c-bg: #07100e;
+  --c-bg-soft: #0a1613;
+  --c-surface: #0d1a17;
+  --c-surface-2: #12221e;
+  --c-line: #1e302b;
+  --c-line-strong: #2e4a42;
+
+  --c-ink: #f0eadc;
+  --c-ink-2: #bcb9ac;
+  --c-ink-3: #86938c;
+
+  --c-brand: #1b5e4f;
+  --c-brand-2: #26776a;
+  --c-brand-ink: #f2fbf6;
+
+  --c-gold: #d8b877;
+  --c-gold-2: #e7ce97;
+  --c-gold-soft: #172722;
+  --c-ring: #d8b877;
+  --c-danger: #e08a75;
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 26px -14px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 44px -32px rgba(0, 0, 0, 0.8);
+  --shadow-float: 0 26px 64px -28px rgba(0, 0, 0, 0.85);
+
+  --hero-glow: radial-gradient(120% 90% at 50% 0%, rgba(216, 184, 119, 0.16) 0%, rgba(216, 184, 119, 0) 60%);
+  --pattern-ink: rgba(216, 184, 119, 0.42);
+}

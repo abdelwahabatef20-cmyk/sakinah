@@ -1,0 +1,962 @@
+[
+ {
+  "src": "/downloads/sakinah/docs/mockups/tafsir-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/tafsir-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/tafsir-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/tafsir-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/tafsir-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/tafsir-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/tafsir-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/tafsir-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/tafsir-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/tafsir-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/azkar-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/azkar-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/azkar-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/azkar-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/azkar-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/azkar-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/azkar-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/azkar-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/azkar-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/azkar-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/search-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/search-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/search-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/search-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/search-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/search-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/search-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/search-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/search-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/search-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-signin-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-signin-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-signin-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-signin-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-signin-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-signin-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-signin-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-signin-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-signin-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-signin-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-register-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-register-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-register-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-register-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-register-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-register-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-register-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-register-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-register-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-register-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-verify-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-verify-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-verify-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-verify-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-verify-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-verify-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-verify-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-verify-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-verify-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-verify-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-reset-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-reset-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-reset-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-reset-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-reset-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-reset-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-reset-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-reset-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/auth-reset-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/auth-reset-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/dashboard-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/dashboard-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/dashboard-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/dashboard-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/dashboard-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/dashboard-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/dashboard-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/dashboard-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/dashboard-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/dashboard-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/favourites-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/favourites-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/favourites-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/favourites-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/favourites-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/favourites-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/favourites-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/favourites-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/favourites-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/favourites-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/notifications-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/notifications-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/notifications-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/notifications-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/notifications-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/notifications-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/notifications-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/notifications-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/notifications-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/notifications-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/settings-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/settings-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/settings-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/settings-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/settings-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/settings-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/settings-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/settings-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/settings-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/settings-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competitions-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/competitions-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competitions-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/competitions-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competitions-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/competitions-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competitions-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/competitions-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competitions-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/competitions-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competition-detail-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/competition-detail-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competition-detail-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/competition-detail-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competition-detail-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/competition-detail-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competition-detail-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/competition-detail-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competition-detail-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/competition-detail-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competition-submit-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/competition-submit-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competition-submit-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/competition-submit-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competition-submit-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/competition-submit-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competition-submit-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/competition-submit-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/competition-submit-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/competition-submit-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/leaderboard-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/leaderboard-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/leaderboard-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/leaderboard-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/leaderboard-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/leaderboard-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/leaderboard-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/leaderboard-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/leaderboard-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/leaderboard-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/sources-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/sources-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/sources-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/sources-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/sources-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/sources-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/sources-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/sources-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/sources-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/sources-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-overview-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-overview-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-overview-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-overview-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-overview-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-overview-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-overview-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-overview-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-overview-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-overview-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-content-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-content-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-content-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-content-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-content-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-content-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-content-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-content-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-content-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-content-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-users-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-users-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-users-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-users-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-users-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-users-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-users-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-users-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-users-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-users-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-competitions-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-competitions-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-competitions-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-competitions-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-competitions-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-competitions-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-competitions-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-competitions-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-competitions-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-competitions-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-recitations-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-recitations-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-recitations-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-recitations-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-recitations-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-recitations-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-recitations-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-recitations-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-recitations-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-recitations-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-reports-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-reports-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-reports-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-reports-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-reports-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-reports-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-reports-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-reports-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-reports-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-reports-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-audit-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-audit-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-audit-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-audit-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-audit-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-audit-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-audit-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-audit-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/admin-audit-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/admin-audit-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/states-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/states-ar-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/states-ar-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/states-ar-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/states-en-light.html",
+  "out": "/downloads/sakinah/docs/design-set/states-en-light.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/states-en-dark.html",
+  "out": "/downloads/sakinah/docs/design-set/states-en-dark.png",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1.5,
+  "fullPage": true
+ },
+ {
+  "src": "/downloads/sakinah/docs/mockups/states-ar-light.html",
+  "out": "/downloads/sakinah/docs/design-set/states-ar-light-mobile.png",
+  "w": 430,
+  "h": 900,
+  "dsf": 2,
+  "fullPage": true
+ }
+]

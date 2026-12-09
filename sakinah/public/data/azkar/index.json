@@ -1,0 +1,803 @@
+{
+  "source": {
+    "name": "Hisn al-Muslim (حصن المسلم) — Saʿīd b. ʿAlī b. Wahf al-Qaḥṭānī",
+    "dataset": "rn0x/Adhkar-json",
+    "datasetUrl": "https://github.com/rn0x/Adhkar-json",
+    "retrieved": "2026-12-09",
+    "note": "Text only. The dataset’s audio narration was not imported: the recitation is a separate work with its own rights."
+  },
+  "categories": [
+    {
+      "slug": "morning-and-evening-remembrances",
+      "nameAr": "أذكار الصباح والمساء",
+      "nameEn": "Morning and evening remembrances",
+      "count": 24
+    },
+    {
+      "slug": "before-sleep",
+      "nameAr": "أذكار النوم",
+      "nameEn": "Before sleep",
+      "count": 13
+    },
+    {
+      "slug": "on-waking",
+      "nameAr": "أذكار الاستيقاظ من النوم",
+      "nameEn": "On waking",
+      "count": 4
+    },
+    {
+      "slug": "entering-the-lavatory",
+      "nameAr": "دعاء دخول الخلاء",
+      "nameEn": "Entering the lavatory",
+      "count": 1
+    },
+    {
+      "slug": "leaving-the-lavatory",
+      "nameAr": "دعاء الخروج من الخلاء",
+      "nameEn": "Leaving the lavatory",
+      "count": 1
+    },
+    {
+      "slug": "before-ablution",
+      "nameAr": "الذكر قبل الوضوء",
+      "nameEn": "Before ablution",
+      "count": 1
+    },
+    {
+      "slug": "after-ablution",
+      "nameAr": "الذكر بعد الفراغ من الوضوء",
+      "nameEn": "After ablution",
+      "count": 3
+    },
+    {
+      "slug": "leaving-the-house",
+      "nameAr": "الذكر عند الخروج من المنزل",
+      "nameEn": "Leaving the house",
+      "count": 2
+    },
+    {
+      "slug": "entering-the-house",
+      "nameAr": "الذكر عند دخول المنزل",
+      "nameEn": "Entering the house",
+      "count": 1
+    },
+    {
+      "slug": "walking-to-the-mosque",
+      "nameAr": "دعاء الذهاب إلى المسجد",
+      "nameEn": "Walking to the mosque",
+      "count": 1
+    },
+    {
+      "slug": "entering-the-mosque",
+      "nameAr": "دعاء دخول المسجد",
+      "nameEn": "Entering the mosque",
+      "count": 1
+    },
+    {
+      "slug": "leaving-the-mosque",
+      "nameAr": "دعاء الخروج من المسجد",
+      "nameEn": "Leaving the mosque",
+      "count": 1
+    },
+    {
+      "slug": "the-call-to-prayer",
+      "nameAr": "أذكار الآذان",
+      "nameEn": "The call to prayer",
+      "count": 5
+    },
+    {
+      "slug": "putting-on-a-garment",
+      "nameAr": "دعاء ُلبْس الثوب",
+      "nameEn": "Putting on a garment",
+      "count": 1
+    },
+    {
+      "slug": "putting-on-a-new-garment",
+      "nameAr": "دعاء ُلبْس الثوب الجديد",
+      "nameEn": "Putting on a new garment",
+      "count": 1
+    },
+    {
+      "slug": "for-someone-wearing-a-new-garment",
+      "nameAr": "الدعاء لمن لبس ثوبا جديدا",
+      "nameEn": "For someone wearing a new garment",
+      "count": 2
+    },
+    {
+      "slug": "when-taking-off-a-garment",
+      "nameAr": "ما يقول إذا وضع ثوبه",
+      "nameEn": "When taking off a garment",
+      "count": 1
+    },
+    {
+      "slug": "opening-the-prayer",
+      "nameAr": "دعاء الاستفتاح",
+      "nameEn": "Opening the prayer",
+      "count": 6
+    },
+    {
+      "slug": "bowing",
+      "nameAr": "دعاء الركوع",
+      "nameEn": "Bowing",
+      "count": 5
+    },
+    {
+      "slug": "rising-from-bowing",
+      "nameAr": "دعاء الرفع من الركوع",
+      "nameEn": "Rising from bowing",
+      "count": 3
+    },
+    {
+      "slug": "prostration",
+      "nameAr": "دعاء السجود",
+      "nameEn": "Prostration",
+      "count": 7
+    },
+    {
+      "slug": "sitting-between-prostrations",
+      "nameAr": "دعاء الجلسة بين السجدتين",
+      "nameEn": "Sitting between prostrations",
+      "count": 2
+    },
+    {
+      "slug": "prostration-of-recitation",
+      "nameAr": "دعاء سجود التلاوة",
+      "nameEn": "Prostration of recitation",
+      "count": 2
+    },
+    {
+      "slug": "the-tashahhud",
+      "nameAr": "التشهد",
+      "nameEn": "The tashahhud",
+      "count": 1
+    },
+    {
+      "slug": "blessings-on-the-prophet-after-the-tashahhud",
+      "nameAr": "الصلاة على النبي بعد التشهد",
+      "nameEn": "Blessings on the Prophet after the tashahhud",
+      "count": 2
+    },
+    {
+      "slug": "after-the-last-tashahhud-before-the-salutation",
+      "nameAr": "الدعاء بعد التشهد الأخير قبل السلام",
+      "nameEn": "After the last tashahhud, before the salutation",
+      "count": 11
+    },
+    {
+      "slug": "after-the-prayer",
+      "nameAr": "الأذكار بعد السلام من الصلاة",
+      "nameEn": "After the prayer",
+      "count": 8
+    },
+    {
+      "slug": "the-prayer-of-seeking-guidance",
+      "nameAr": "دعاء صلاة الاستخارة",
+      "nameEn": "The prayer of seeking guidance",
+      "count": 1
+    },
+    {
+      "slug": "turning-over-at-night",
+      "nameAr": "الدعاء إذا تقلب ليلا",
+      "nameEn": "Turning over at night",
+      "count": 1
+    },
+    {
+      "slug": "fear-in-sleep-and-loneliness",
+      "nameAr": "دعاء الفزع في النوم و من بُلِيَ بالوحشة",
+      "nameEn": "Fear in sleep and loneliness",
+      "count": 1
+    },
+    {
+      "slug": "on-seeing-a-dream",
+      "nameAr": "ما يفعل من رأى الرؤيا أو الحلم",
+      "nameEn": "On seeing a dream",
+      "count": 2
+    },
+    {
+      "slug": "the-witr-supplication",
+      "nameAr": "دعاء قنوت الوتر",
+      "nameEn": "The witr supplication",
+      "count": 3
+    },
+    {
+      "slug": "after-the-witr-prayer",
+      "nameAr": "الذكر عقب السلام من الوتر",
+      "nameEn": "After the witr prayer",
+      "count": 1
+    },
+    {
+      "slug": "anxiety-and-sorrow",
+      "nameAr": "دعاء الهم والحزن",
+      "nameEn": "Anxiety and sorrow",
+      "count": 2
+    },
+    {
+      "slug": "distress",
+      "nameAr": "دعاء الكرب",
+      "nameEn": "Distress",
+      "count": 4
+    },
+    {
+      "slug": "meeting-an-enemy-or-a-ruler",
+      "nameAr": "دعاء لقاء العدو و ذي السلطان",
+      "nameEn": "Meeting an enemy or a ruler",
+      "count": 3
+    },
+    {
+      "slug": "fearing-a-ruler-s-injustice",
+      "nameAr": "دعاء من خاف ظلم السلطان",
+      "nameEn": "Fearing a ruler’s injustice",
+      "count": 2
+    },
+    {
+      "slug": "against-an-enemy",
+      "nameAr": "الدعاء على العدو",
+      "nameEn": "Against an enemy",
+      "count": 1
+    },
+    {
+      "slug": "fearing-a-people",
+      "nameAr": "ما يقول من خاف قوما",
+      "nameEn": "Fearing a people",
+      "count": 1
+    },
+    {
+      "slug": "doubts-in-faith",
+      "nameAr": "دعاء من أصابه وسوسة في الإيمان",
+      "nameEn": "Doubts in faith",
+      "count": 3
+    },
+    {
+      "slug": "paying-off-debt",
+      "nameAr": "دعاء قضاء الدين",
+      "nameEn": "Paying off debt",
+      "count": 2
+    },
+    {
+      "slug": "whispers-during-prayer-and-recitation",
+      "nameAr": "دعاء الوسوسة في الصلاة و القراءة",
+      "nameEn": "Whispers during prayer and recitation",
+      "count": 1
+    },
+    {
+      "slug": "when-a-matter-is-hard",
+      "nameAr": "دعاء من استصعب عليه أمر",
+      "nameEn": "When a matter is hard",
+      "count": 1
+    },
+    {
+      "slug": "after-committing-a-sin",
+      "nameAr": "ما يقول ويفعل من أذنب ذنبا",
+      "nameEn": "After committing a sin",
+      "count": 1
+    },
+    {
+      "slug": "repelling-satan-and-his-whispers",
+      "nameAr": "دعاء طرد الشيطان و وساوسه",
+      "nameEn": "Repelling Satan and his whispers",
+      "count": 3
+    },
+    {
+      "slug": "when-something-disliked-happens",
+      "nameAr": "الدعاء حينما يقع ما لا يرضاه أو ُ غلب على أمره",
+      "nameEn": "When something disliked happens",
+      "count": 1
+    },
+    {
+      "slug": "congratulating-a-new-parent",
+      "nameAr": "ﺗﻬنئة المولود له وجوابه",
+      "nameEn": "Congratulating a new parent",
+      "count": 1
+    },
+    {
+      "slug": "seeking-protection-for-children",
+      "nameAr": "ما يعوذ به الأولاد",
+      "nameEn": "Seeking protection for children",
+      "count": 1
+    },
+    {
+      "slug": "for-a-sick-person-being-visited",
+      "nameAr": "الدعاء للمريض في عيادته",
+      "nameEn": "For a sick person being visited",
+      "count": 2
+    },
+    {
+      "slug": "the-virtue-of-visiting-the-sick",
+      "nameAr": "فضل عيادة المريض",
+      "nameEn": "The virtue of visiting the sick",
+      "count": 1
+    },
+    {
+      "slug": "a-sick-person-who-has-lost-hope",
+      "nameAr": "دعاء المريض الذي يئس من حياته",
+      "nameEn": "A sick person who has lost hope",
+      "count": 3
+    },
+    {
+      "slug": "prompting-the-dying",
+      "nameAr": "تلقين المحتضر",
+      "nameEn": "Prompting the dying",
+      "count": 1
+    },
+    {
+      "slug": "at-a-calamity",
+      "nameAr": "دعاء من أصيب بمصيبة",
+      "nameEn": "At a calamity",
+      "count": 1
+    },
+    {
+      "slug": "closing-the-eyes-of-the-dead",
+      "nameAr": "الدعاء عند إغماض الميت",
+      "nameEn": "Closing the eyes of the dead",
+      "count": 1
+    },
+    {
+      "slug": "the-funeral-prayer",
+      "nameAr": "الدعاء للميت في الصلاة عليه",
+      "nameEn": "The funeral prayer",
+      "count": 4
+    },
+    {
+      "slug": "a-child-who-died-before-the-parents",
+      "nameAr": "الدعاء للفرط في الصلاة عليه",
+      "nameEn": "A child who died before the parents",
+      "count": 2
+    },
+    {
+      "slug": "condolence",
+      "nameAr": "دعاء التعزية",
+      "nameEn": "Condolence",
+      "count": 1
+    },
+    {
+      "slug": "lowering-the-dead-into-the-grave",
+      "nameAr": "الدعاء عند إدخال الميت القبر",
+      "nameEn": "Lowering the dead into the grave",
+      "count": 1
+    },
+    {
+      "slug": "after-the-burial",
+      "nameAr": "الدعاء بعد دفن الميت",
+      "nameEn": "After the burial",
+      "count": 1
+    },
+    {
+      "slug": "visiting-the-graves",
+      "nameAr": "دعاء زيارة القبور",
+      "nameEn": "Visiting the graves",
+      "count": 1
+    },
+    {
+      "slug": "the-wind",
+      "nameAr": "دعاء الريح",
+      "nameEn": "The wind",
+      "count": 2
+    },
+    {
+      "slug": "thunder",
+      "nameAr": "دعاء الرعد",
+      "nameEn": "Thunder",
+      "count": 1
+    },
+    {
+      "slug": "praying-for-rain",
+      "nameAr": "من أدعية الاستسقاء",
+      "nameEn": "Praying for rain",
+      "count": 3
+    },
+    {
+      "slug": "when-the-rain-falls",
+      "nameAr": "الدعاء إذا نزل المطر",
+      "nameEn": "When the rain falls",
+      "count": 1
+    },
+    {
+      "slug": "after-the-rain",
+      "nameAr": "الذكر بعد نزول المطر",
+      "nameEn": "After the rain",
+      "count": 1
+    },
+    {
+      "slug": "when-the-rain-stops",
+      "nameAr": "من أدعية الاستصحاء",
+      "nameEn": "When the rain stops",
+      "count": 1
+    },
+    {
+      "slug": "seeing-the-new-moon",
+      "nameAr": "دعاء رؤية الهلال",
+      "nameEn": "Seeing the new moon",
+      "count": 1
+    },
+    {
+      "slug": "when-a-fasting-person-breaks-the-fast",
+      "nameAr": "الدعاء عند إفطار الصائم",
+      "nameEn": "When a fasting person breaks the fast",
+      "count": 2
+    },
+    {
+      "slug": "before-food",
+      "nameAr": "الدعاء قبل الطعام",
+      "nameEn": "Before food",
+      "count": 2
+    },
+    {
+      "slug": "after-food",
+      "nameAr": "الدعاء عند الفراغ من الطعام",
+      "nameEn": "After food",
+      "count": 2
+    },
+    {
+      "slug": "a-guest-for-the-host",
+      "nameAr": "دعاء الضيف لصاحب الطعام",
+      "nameEn": "A guest for the host",
+      "count": 1
+    },
+    {
+      "slug": "asking-for-food-or-drink",
+      "nameAr": "التعريض بالدعاء لطلب الطعام أو الشراب",
+      "nameEn": "Asking for food or drink",
+      "count": 1
+    },
+    {
+      "slug": "breaking-the-fast-as-a-guest",
+      "nameAr": "الدعاء إذا أفطر عند أهل بيت",
+      "nameEn": "Breaking the fast as a guest",
+      "count": 1
+    },
+    {
+      "slug": "food-placed-before-a-fasting-person",
+      "nameAr": "دعاء الصائم إذا حضر الطعام ولم يفطر",
+      "nameEn": "Food placed before a fasting person",
+      "count": 1
+    },
+    {
+      "slug": "when-someone-insults-a-fasting-person",
+      "nameAr": "ما يقول الصائم إذا سابه أحد",
+      "nameEn": "When someone insults a fasting person",
+      "count": 1
+    },
+    {
+      "slug": "the-first-of-the-fruit",
+      "nameAr": "الدعاء عند رؤية باكورة الثمر",
+      "nameEn": "The first of the fruit",
+      "count": 1
+    },
+    {
+      "slug": "sneezing",
+      "nameAr": "دعاء العطاس",
+      "nameEn": "Sneezing",
+      "count": 1
+    },
+    {
+      "slug": "when-a-non-muslim-sneezes-and-praises-god",
+      "nameAr": "ما يقال للكافر إذا عطس فحمد الله",
+      "nameEn": "When a non-Muslim sneezes and praises God",
+      "count": 1
+    },
+    {
+      "slug": "for-the-newly-married",
+      "nameAr": "الدعاء للمتزوج",
+      "nameEn": "For the newly married",
+      "count": 1
+    },
+    {
+      "slug": "the-newly-married-and-buying-a-mount",
+      "nameAr": "دعاء المتزوج و شراء الدابة",
+      "nameEn": "The newly married and buying a mount",
+      "count": 1
+    },
+    {
+      "slug": "before-intimacy",
+      "nameAr": "الدعاء قبل إتيان الزوجة",
+      "nameEn": "Before intimacy",
+      "count": 1
+    },
+    {
+      "slug": "anger",
+      "nameAr": "دعاء الغضب",
+      "nameEn": "Anger",
+      "count": 1
+    },
+    {
+      "slug": "seeing-someone-afflicted",
+      "nameAr": "دعاء من رأى مبتلى",
+      "nameEn": "Seeing someone afflicted",
+      "count": 1
+    },
+    {
+      "slug": "in-a-gathering",
+      "nameAr": "ما يقال في اﻟﻤﺠلس",
+      "nameEn": "In a gathering",
+      "count": 1
+    },
+    {
+      "slug": "atonement-for-a-gathering",
+      "nameAr": "كفارة اﻟﻤﺠلس",
+      "nameEn": "Atonement for a gathering",
+      "count": 1
+    },
+    {
+      "slug": "for-one-who-says-may-god-forgive-you",
+      "nameAr": "الدعاء لمن قال غفر الله لك",
+      "nameEn": "For one who says “may God forgive you”",
+      "count": 1
+    },
+    {
+      "slug": "for-one-who-does-you-a-favour",
+      "nameAr": "الدعاء لمن صنع إليك معروفا",
+      "nameEn": "For one who does you a favour",
+      "count": 1
+    },
+    {
+      "slug": "protection-from-the-false-messiah",
+      "nameAr": "ما يعصم الله به من الدجال",
+      "nameEn": "Protection from the false messiah",
+      "count": 1
+    },
+    {
+      "slug": "for-one-who-says-i-love-you-for-god-s-sake",
+      "nameAr": "الدعاء لمن قال إني أحبك في الله",
+      "nameEn": "For one who says “I love you for God’s sake”",
+      "count": 1
+    },
+    {
+      "slug": "for-one-who-offers-you-his-wealth",
+      "nameAr": "الدعاء لمن عرض عليك ماله",
+      "nameEn": "For one who offers you his wealth",
+      "count": 1
+    },
+    {
+      "slug": "for-a-lender-when-repaying",
+      "nameAr": "الدعاء لمن أقرض عند القضاء",
+      "nameEn": "For a lender when repaying",
+      "count": 1
+    },
+    {
+      "slug": "fearing-disbelief",
+      "nameAr": "دعاء الخوف من الشرك",
+      "nameEn": "Fearing disbelief",
+      "count": 1
+    },
+    {
+      "slug": "for-one-who-says-may-god-bless-you",
+      "nameAr": "الدعاء لمن قال بارك الله فيك",
+      "nameEn": "For one who says “may God bless you”",
+      "count": 1
+    },
+    {
+      "slug": "disliking-an-ill-omen",
+      "nameAr": "دعاء كراهية الطيرة",
+      "nameEn": "Disliking an ill omen",
+      "count": 1
+    },
+    {
+      "slug": "mounting-a-ride",
+      "nameAr": "دعاء الركوب",
+      "nameEn": "Mounting a ride",
+      "count": 1
+    },
+    {
+      "slug": "travelling",
+      "nameAr": "دعاء السفر",
+      "nameEn": "Travelling",
+      "count": 1
+    },
+    {
+      "slug": "entering-a-town",
+      "nameAr": "دعاء دخول القرية أو البلدة",
+      "nameEn": "Entering a town",
+      "count": 1
+    },
+    {
+      "slug": "entering-the-market",
+      "nameAr": "دعاء دخول السوق",
+      "nameEn": "Entering the market",
+      "count": 1
+    },
+    {
+      "slug": "when-the-mount-stumbles",
+      "nameAr": "الدعاء إذا تعس المركوب",
+      "nameEn": "When the mount stumbles",
+      "count": 1
+    },
+    {
+      "slug": "a-traveller-for-those-who-stay",
+      "nameAr": "دعاء المسافر للمقيم",
+      "nameEn": "A traveller for those who stay",
+      "count": 1
+    },
+    {
+      "slug": "those-who-stay-for-a-traveller",
+      "nameAr": "دعاء المقيم للمسافر",
+      "nameEn": "Those who stay for a traveller",
+      "count": 2
+    },
+    {
+      "slug": "glorifying-god-on-the-road",
+      "nameAr": "التكبير و التسبيح في سير السفر",
+      "nameEn": "Glorifying God on the road",
+      "count": 1
+    },
+    {
+      "slug": "a-traveller-at-daybreak",
+      "nameAr": "دعاء المسافر إذا أسحر",
+      "nameEn": "A traveller at daybreak",
+      "count": 1
+    },
+    {
+      "slug": "alighting-at-a-place",
+      "nameAr": "الدعاء إذا نزل مترلا في سفر أو غيره",
+      "nameEn": "Alighting at a place",
+      "count": 1
+    },
+    {
+      "slug": "returning-from-a-journey",
+      "nameAr": "ذكر الرجوع من السفر",
+      "nameEn": "Returning from a journey",
+      "count": 1
+    },
+    {
+      "slug": "news-that-pleases-or-displeases",
+      "nameAr": "ما يقول من أتاه أمر يسره أو يكرهه",
+      "nameEn": "News that pleases or displeases",
+      "count": 1
+    },
+    {
+      "slug": "the-virtue-of-blessings-on-the-prophet",
+      "nameAr": "فضل الصلاة على النبي صلى الله عليه و سلم",
+      "nameEn": "The virtue of blessings on the Prophet",
+      "count": 5
+    },
+    {
+      "slug": "spreading-the-greeting",
+      "nameAr": "إفشاء السلام",
+      "nameEn": "Spreading the greeting",
+      "count": 3
+    },
+    {
+      "slug": "answering-a-non-muslim-s-greeting",
+      "nameAr": "كيف يرد السلام على الكافر إذا سلم",
+      "nameEn": "Answering a non-Muslim’s greeting",
+      "count": 1
+    },
+    {
+      "slug": "on-hearing-a-rooster-or-a-donkey",
+      "nameAr": "الدُّعاءُ عِنْدَ سَمَاعِ صِياحِ الدِّيكِ ونَهِيقِ الْحِمَارِ",
+      "nameEn": "On hearing a rooster or a donkey",
+      "count": 1
+    },
+    {
+      "slug": "dogs-barking-at-night",
+      "nameAr": "دعاء نباح الكلاب بالليل",
+      "nameEn": "Dogs barking at night",
+      "count": 1
+    },
+    {
+      "slug": "for-one-you-have-reviled",
+      "nameAr": "الدعاء لمن سببته",
+      "nameEn": "For one you have reviled",
+      "count": 1
+    },
+    {
+      "slug": "praising-another-muslim",
+      "nameAr": "ما يقول المسلم إذا مدح المسلم",
+      "nameEn": "Praising another Muslim",
+      "count": 1
+    },
+    {
+      "slug": "when-praised",
+      "nameAr": "ما يقول المسلم إذا زكي",
+      "nameEn": "When praised",
+      "count": 1
+    },
+    {
+      "slug": "the-talbiyah-in-hajj-and-umrah",
+      "nameAr": "كيف يلبي المحرم في الحج أو العمرة ؟",
+      "nameEn": "The talbiyah in Hajj and Umrah",
+      "count": 1
+    },
+    {
+      "slug": "at-the-black-stone",
+      "nameAr": "التكبير إذا أتى الركن الأسود",
+      "nameEn": "At the black stone",
+      "count": 1
+    },
+    {
+      "slug": "between-the-yemeni-corner-and-the-black-stone",
+      "nameAr": "الدعاء بين الركن اليماني والحجر الأسود",
+      "nameEn": "Between the Yemeni corner and the black stone",
+      "count": 1
+    },
+    {
+      "slug": "standing-on-safa-and-marwa",
+      "nameAr": "دعاء الوقوف على الصفا والمروة",
+      "nameEn": "Standing on Safa and Marwa",
+      "count": 1
+    },
+    {
+      "slug": "the-day-of-arafah",
+      "nameAr": "الدعاء يوم عرفة",
+      "nameEn": "The day of Arafah",
+      "count": 1
+    },
+    {
+      "slug": "at-the-sacred-monument",
+      "nameAr": "الذكر عند المشعر الحرام",
+      "nameEn": "At the sacred monument",
+      "count": 1
+    },
+    {
+      "slug": "stoning-the-pillars",
+      "nameAr": "التكبير عند رمي الجمار مع كل حصاة",
+      "nameEn": "Stoning the pillars",
+      "count": 1
+    },
+    {
+      "slug": "wonder-and-good-news",
+      "nameAr": "دعاء التعجب والأمر السار",
+      "nameEn": "Wonder and good news",
+      "count": 2
+    },
+    {
+      "slug": "on-receiving-good-news",
+      "nameAr": "ما يفعل من أتاه أمر يسره",
+      "nameEn": "On receiving good news",
+      "count": 1
+    },
+    {
+      "slug": "pain-in-the-body",
+      "nameAr": "ما يقول من أحس وجعا في جسده",
+      "nameEn": "Pain in the body",
+      "count": 1
+    },
+    {
+      "slug": "fearing-the-evil-eye",
+      "nameAr": "دعاء من خشي أن يصيب شيئا بعينه",
+      "nameEn": "Fearing the evil eye",
+      "count": 1
+    },
+    {
+      "slug": "at-a-fright",
+      "nameAr": "ما يقال عند الفزع",
+      "nameEn": "At a fright",
+      "count": 1
+    },
+    {
+      "slug": "at-a-sacrifice",
+      "nameAr": "ما يقول عند الذبح أو النحر",
+      "nameEn": "At a sacrifice",
+      "count": 1
+    },
+    {
+      "slug": "repelling-the-stubborn-devils",
+      "nameAr": "ما يقول لرد كيد مردة الشياطين",
+      "nameEn": "Repelling the stubborn devils",
+      "count": 1
+    },
+    {
+      "slug": "seeking-forgiveness-and-repenting",
+      "nameAr": "الاستغفار و التوبة",
+      "nameEn": "Seeking forgiveness and repenting",
+      "count": 6
+    },
+    {
+      "slug": "glorification-praise-and-takbir",
+      "nameAr": "فضل التسبيح و التحميد، و التهليل، و التكبير",
+      "nameEn": "Glorification, praise, and takbir",
+      "count": 12
+    },
+    {
+      "slug": "how-the-prophet-glorified-god",
+      "nameAr": "كيف كان النبي يسبح؟",
+      "nameEn": "How the Prophet glorified God",
+      "count": 1
+    },
+    {
+      "slug": "kinds-of-good-and-comprehensive-manners",
+      "nameAr": "من أنواع الخير والآداب الجامعة",
+      "nameEn": "Kinds of good and comprehensive manners",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": {
+    "name": "Tafsir Center for Quranic Studies — Arabic Al-Mukhtasar",
+    "dataset": "spa5k/tafsir_api@v1.2.3",
+    "datasetUrl": "https://github.com/spa5k/tafsir_api",
+    "resourceUrl": "https://qul.tarteel.ai/resources/tafsir/251",
+    "retrieved": "2026-12-09",
+    "note": "One passage often covers several ayahs, so neighbouring ayahs can repeat the same commentary."
+  },
+  "editions": [
+    {
+      "id": "ar-tafsir-al-mukhtasar",
+      "nameAr": "المختصر في تفسير القرآن الكريم",
+      "nameEn": "Arabic Al-Mukhtasar",
+      "authorAr": "مركز تفسير للدراسات القرآنية",
+      "authorEn": "Tafsir Center for Quranic Studies",
+      "language": "ar",
+      "surahCount": 114,
+      "ayahCount": 6236
+    }
+  ]
+}

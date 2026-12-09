@@ -1,0 +1,5 @@
+[
+  { "name": "home-ar-light-mobile", "path": "/", "lang": "ar", "theme": "light", "w": 390, "h": 844 },
+  { "name": "quran-ar-light-mobile", "path": "/quran", "lang": "ar", "theme": "light", "w": 390, "h": 844 },
+  { "name": "home-en-dark-desktop", "path": "/", "lang": "en", "theme": "dark" }
+]

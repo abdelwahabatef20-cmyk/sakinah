@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1440, height: 900 });
+await page.goto('http://127.0.0.1:4173/quran/2', { waitUntil: 'networkidle0' });
+await page.evaluate(() => { localStorage.setItem('sakinah:lang','ar'); localStorage.removeItem('sakinah:library:v1'); });
+await page.reload({ waitUntil: 'networkidle0' });
+await page.evaluate(() => window.scrollTo(0, 1600));
+await new Promise((r) => setTimeout(r, 20000));
+await page.evaluate(() => { window.location.href = '/quran/3'; });
+await new Promise((r) => setTimeout(r, 2500));
+const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('sakinah:library:v1') ?? '{}'));
+console.log(JSON.stringify({ sessions: stored.sessions ?? [] }, null, 1).slice(0, 600));
+await browser.close();
