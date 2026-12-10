@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/gate-build.mjs",
+    "build": "vite build && node scripts/gate-build.mjs && node scripts/build-search-index.mjs",
     "gate:verify": "node scripts/gate-build.mjs --verify",
     "preview": "vite preview",
-    "test": "node --test src/lib/counts.test.mjs scripts/publication-gate.test.mjs",
+    "test": "node --test src/lib/counts.test.mjs src/lib/search.test.mjs scripts/publication-gate.test.mjs scripts/search-index.test.mjs",
     "data:quran": "node scripts/fetch-quran-data.mjs",
     "data:fonts": "node scripts/fetch-fonts.mjs",
     "data:tafsir": "node scripts/fetch-tafsir.mjs"

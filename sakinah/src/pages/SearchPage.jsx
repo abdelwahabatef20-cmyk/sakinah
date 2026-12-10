@@ -2,24 +2,23 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import { useLocale } from '@/i18n/LocaleProvider';
-import { api, isApiConfigured } from '@/lib/api';
+import { SEARCH_GROUP_KEYS, searchRepository } from '@/data/search/searchRepository';
 import { errorMessage } from '@/lib/errorMessage';
 import { formatNumber } from '@/lib/format';
-import { useAsync } from '@/hooks/useAsync';
 import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Card';
-import { EmptyState, ErrorState, LoadingState } from '@/components/ui/StateMessage';
+import { EmptyState, ErrorState } from '@/components/ui/StateMessage';
 import { SearchIcon } from '@/components/icons';
 
 /**
  * One search box over everything a reader can actually read (FR-12).
  *
- * The server decides what is searchable: a result only comes back for a row
- * that is published and whose licence is cleared, so this screen can never show
- * text the readers themselves withhold. Each group also says whether its
- * collection is published at all, because "your words are not in it" and "this
- * section is not published yet" are different answers and a reader must be able
- * to tell them apart.
+ * What is searchable is decided before the screen sees it: a result only comes
+ * back for a row that is published and whose licence is cleared, so this screen
+ * can never show text the readers themselves withhold. Each group also says
+ * whether its collection is published at all, because "your words are not in
+ * it" and "this section is not published yet" are different answers and a
+ * reader must be able to tell them apart.
  *
  * The query lives in the address bar (`/search?q=...`), so a result page can be
  * linked, reloaded and reached with the back button.
@@ -29,16 +28,56 @@ export default function SearchPage() {
   const [params, setParams] = useSearchParams();
   const query = (params.get('q') ?? '').trim();
   const [draft, setDraft] = useState(query);
+  const [groups, setGroups] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     setDraft(query);
   }, [query]);
 
-  const configured = isApiConfigured();
-  const state = useAsync(
-    () => (query.length >= 2 && configured ? api.search(query) : Promise.resolve(null)),
-    [query, configured],
-  );
+  useEffect(() => {
+    if (query.length < 2) {
+      setGroups(null);
+      setError(null);
+      setLoading(false);
+      return undefined;
+    }
+
+    let alive = true;
+    // The sections load side by side, so the page starts with all four and each
+    // one fills in as it arrives instead of waiting for the largest dataset.
+    setGroups(
+      SEARCH_GROUP_KEYS.map((key) => ({ key, available: true, loading: true, count: 0, results: [] })),
+    );
+    setLoading(true);
+    setError(null);
+
+    searchRepository
+      .search(query, {
+        onGroup: (group) => {
+          if (!alive) return;
+          setGroups((current) =>
+            (current ?? []).map((row) => (row.key === group.key ? { ...row, ...group } : row)),
+          );
+        },
+      })
+      .then((result) => {
+        if (!alive) return;
+        setGroups(result.groups);
+        setLoading(false);
+      })
+      .catch((failure) => {
+        if (!alive) return;
+        setError(failure);
+        setLoading(false);
+      });
+
+    return () => {
+      alive = false;
+    };
+  }, [query, attempt]);
 
   const submit = (event) => {
     event.preventDefault();
@@ -46,8 +85,7 @@ export default function SearchPage() {
     setParams(next ? { q: next } : {}, { replace: false });
   };
 
-  const groups = state.data?.groups ?? [];
-  const total = state.data?.total ?? 0;
+  const total = (groups ?? []).reduce((sum, group) => sum + (group.count ?? 0), 0);
 
   return (
     <div className="container-page py-10 md:py-14">
@@ -82,41 +120,37 @@ export default function SearchPage() {
       </header>
 
       <div className="mx-auto mt-8 max-w-3xl">
-        {!configured ? (
-          <p className="rounded-lg border border-line bg-surface px-4 py-6 text-center text-[0.9rem] text-ink-2">
-            {t('auth.notConnected')}
-          </p>
-        ) : query.length > 0 && query.length < 2 ? (
+        {query.length === 0 ? (
+          <EmptyState title={t('search.startTitle')} body={t('search.startBody')} />
+        ) : query.length < 2 ? (
           <p className="rounded-lg border border-line bg-surface px-4 py-6 text-center text-[0.9rem] text-ink-2">
             {t('search.tooShort')}
           </p>
-        ) : state.loading ? (
-          <LoadingState rows={3} />
-        ) : state.error ? (
-          <ErrorState message={errorMessage(state.error, t)} onRetry={() => setParams({ q: query })} />
-        ) : !state.data ? (
-          <EmptyState title={t('search.startTitle')} body={t('search.startBody')} />
+        ) : error ? (
+          <ErrorState message={errorMessage(error, t)} onRetry={() => setAttempt((value) => value + 1)} />
         ) : (
           <>
-            <p className="text-[0.85rem] text-ink-2">
-              {total > 0
-                ? t('search.resultCount', { count: formatNumber(total, lang) })
-                : t('search.noneTitle', { query })}
+            <p className="text-[0.85rem] text-ink-2" aria-live="polite">
+              {loading
+                ? t('search.searching')
+                : total > 0
+                  ? t('search.resultCount', { count: formatNumber(total, lang) })
+                  : t('search.noneTitle', { query })}
             </p>
-            {total === 0 ? (
+            {!loading && total === 0 ? (
               <p className="mt-2 text-[0.82rem] leading-relaxed text-ink-3">{t('search.noneBody')}</p>
             ) : null}
 
             <div className="mt-6 space-y-8">
-              {groups.map((group) => {
+              {(groups ?? []).map((group) => {
                 const label = t(`search.group.${group.key}`);
                 return (
                   <section key={group.key} aria-label={label}>
                     <div className="flex flex-wrap items-center gap-2 border-b border-line pb-2">
                       <h2 className="font-display text-lg text-ink">{label}</h2>
-                      {group.available ? (
+                      {group.loading ? null : group.available ? (
                         <span className="text-[0.72rem] text-ink-3">
-                          {t('search.groupCount', { count: formatNumber(group.results.length, lang) })}
+                          {t('search.groupCount', { count: formatNumber(group.count, lang) })}
                         </span>
                       ) : (
                         <span className="rounded-full border border-line bg-surface-2 px-2 py-0.5 text-[0.68rem] text-ink-3">
@@ -125,26 +159,44 @@ export default function SearchPage() {
                       )}
                     </div>
 
-                    {!group.available ? (
+                    {group.failed ? (
+                      <p className="mt-3 text-[0.82rem] leading-relaxed text-ink-3">
+                        {t('search.groupFailed', { group: label })}
+                      </p>
+                    ) : !group.available ? (
                       <p className="mt-3 text-[0.82rem] leading-relaxed text-ink-3">
                         {t('search.notPublished', { group: label })}
                       </p>
+                    ) : group.loading ? (
+                      <p className="mt-3 text-[0.82rem] leading-relaxed text-ink-3" role="status">
+                        {t('search.groupSearching', { group: label })}
+                      </p>
                     ) : group.results.length === 0 ? (
-                      <p className="mt-3 text-[0.82rem] text-ink-3">{t('search.noMatch', { group: label })}</p>
+                      <p className="mt-3 text-[0.82rem] leading-relaxed text-ink-3">{t('search.noMatch', { group: label })}</p>
                     ) : (
-                      <ul className="mt-3 space-y-3">
-                        {group.results.map((row) => (
-                          <li key={`${group.key}-${row.id}`} className="rounded-xl border border-line bg-surface p-4">
-                            <p className="text-[0.78rem] font-medium text-gold">
-                              {lang === 'ar' ? row.title : row.titleEn}
-                            </p>
-                            <p className="mt-1.5 quran text-[1.05rem] leading-loose text-ink">{row.text}</p>
-                            <Link to={row.link} className="mt-2 inline-block text-[0.78rem] text-ink-2 hover:text-gold">
-                              {t('search.open')}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
+                      <>
+                        <ul className="mt-3 space-y-3">
+                          {group.results.map((row) => (
+                            <li key={`${group.key}-${row.id}`} className="rounded-xl border border-line bg-surface p-4">
+                              <p className="text-[0.78rem] font-medium text-gold">
+                                {lang === 'ar' ? row.title : row.titleEn}
+                              </p>
+                              <p className="mt-1.5 quran text-[1.05rem] leading-loose text-ink">{row.text}</p>
+                              <Link to={row.link} className="mt-2 inline-block text-[0.78rem] text-ink-2 hover:text-gold">
+                                {t('search.open')}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                        {group.count > group.results.length ? (
+                          <p className="mt-2 text-[0.78rem] text-ink-3">
+                            {t('search.capped', {
+                              shown: formatNumber(group.results.length, lang),
+                              count: formatNumber(group.count, lang),
+                            })}
+                          </p>
+                        ) : null}
+                      </>
                     )}
                   </section>
                 );
