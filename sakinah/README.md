@@ -298,14 +298,35 @@ collections are already in `public/data/hadith`.
 
 `/search` runs one query across the Quran, hadith, tafsir and azkar, reachable
 from the search icon in the header. It answers only from rows that are published
-and whose licence is cleared, in the same SQL statement, so it can never show
-text the readers themselves withhold. Each section reports its own state, and a
-section with nothing published says so rather than looking like an empty result.
+and whose licence is cleared, so it can never show text the readers themselves
+withhold. Each section reports its own state, and a section with nothing
+published says so rather than looking like an empty result.
+
+Two sources, one shape, like every other repository:
+
+- **With the API configured** (`VITE_API_URL`) the server answers in one
+  statement over the published rows.
+- **Without it**, which is how the static build runs, the browser searches an
+  index the build writes from the same files. `npm run build` runs
+  `scripts/build-search-index.mjs` after the publication gate, so the index is
+  made from what is about to be served: a collection the gate withheld is not in
+  it, and the section says "not published yet" instead of "no match".
+  `npm run dev` serves the same index from `public/data`.
+
+The index is one file per section under `dist/data/search` (`manifest.json`
+lists the sections that made it), with one row per ayah, hadith, commentary or
+zikr and the link that opens it. It is about 9 MB on disk and about 1 MB over
+the wire once the host compresses it. The sections load side by side and each
+one appears as it arrives, so the Quran is readable before the hadith corpus
+has finished downloading.
 
 The query matches every word the reader types together, so a two-word query that
 finds nothing is not broken; the screen says this under the box. The Quran text
-is the Uthmani spelling, so a word like الصلاة is searched in both the typed and
-the Uthmani form.
+is the Uthmani spelling, so `src/lib/search.js` normalises both sides: tashkeel
+and waqf marks are dropped, the alef/yeh/ta-marbuta variants are unified, and a
+superscript alef over a waw is turned back into the alef the modern spelling
+writes out, so الصلاة finds ٱلصَّلَوٰة. Digits read the same in both numeral
+systems, so سورة ١٨ and سورة 18 are one query.
 
 ## Scheduled notices
 

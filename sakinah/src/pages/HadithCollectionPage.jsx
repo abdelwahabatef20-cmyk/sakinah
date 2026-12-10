@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 
 import { useLocale } from '@/i18n/LocaleProvider';
 import { hadithRepository } from '@/data';
@@ -18,9 +18,15 @@ import { ArrowIcon, CheckIcon, CopyIcon, SearchIcon } from '@/components/icons';
 /**
  * One collection: its books, and the hadith inside the selected book.
  * Search covers the Arabic text and the English translation at once.
+ *
+ * A search result links here with `?hadith=<number>`, so it opens on the book
+ * that holds that hadith with the hadith in view instead of at the top of the
+ * collection.
  */
 export default function HadithCollectionPage() {
   const { collectionId } = useParams();
+  const [searchParams] = useSearchParams();
+  const requested = Number(searchParams.get('hadith'));
   const { t, lang } = useLocale();
   const { data, loading, error } = useAsync(
     () => hadithRepository.getCollection(collectionId),
@@ -30,7 +36,24 @@ export default function HadithCollectionPage() {
   const [query, setQuery] = useState('');
 
   const sections = data?.sections ?? [];
-  const activeSection = sections.find((section) => section.id === sectionId) ?? sections[0];
+
+  // The book a linked hadith sits in, when the link named one.
+  const linkedSectionId = useMemo(() => {
+    if (!Number.isFinite(requested) || requested <= 0) return null;
+    const found = sections.find((section) =>
+      (section.hadiths ?? []).some((hadith) => hadith.number === requested),
+    );
+    return found?.id ?? null;
+  }, [sections, requested]);
+
+  const activeSection =
+    sections.find((section) => section.id === (sectionId ?? linkedSectionId)) ?? sections[0];
+
+  useEffect(() => {
+    if (!Number.isFinite(requested) || requested <= 0) return;
+    const card = document.getElementById(`hadith-${requested}`);
+    if (card) card.scrollIntoView({ block: 'center' });
+  }, [requested, activeSection]);
 
   const hadiths = useMemo(() => {
     const pool = activeSection?.hadiths ?? [];
@@ -98,7 +121,7 @@ export default function HadithCollectionPage() {
         ) : (
           <ul className="space-y-4">
             {hadiths.map((hadith) => (
-              <li key={hadith.number}>
+              <li key={hadith.number} id={`hadith-${hadith.number}`} className="scroll-mt-28">
                 <HadithCard
                   hadith={hadith}
                   collectionName={lang === 'ar' ? data.nameAr : data.nameEn}

@@ -53,6 +53,10 @@ export const ar = {
     'search.notPublished': 'قسم {group} غير منشور بعد، فلم يُبحث فيه. هذا ليس «لا نتيجة»، بل لم يُتح بعد.',
     'search.noMatch': 'لا نتيجة في {group}.',
     'search.open': 'افتح',
+    'search.searching': 'جاري البحث…',
+    'search.groupSearching': 'جاري البحث في {group}…',
+    'search.groupFailed': 'تعذّر البحث في {group} هذه المرة. جرّب تاني بعد شوية.',
+    'search.capped': 'بنعرض أول {shown} من {count} نتيجة. زوّد كلمة عشان تضيّق البحث.',
 
     'nav.azkar': 'الأذكار',
     'nav.competitions': 'المسابقات',
@@ -682,6 +686,10 @@ export const en = {
     'search.notPublished': 'The {group} section is not published yet, so it was not searched. That is not the same as no match.',
     'search.noMatch': 'No match in {group}.',
     'search.open': 'Open',
+    'search.searching': 'Searching…',
+    'search.groupSearching': 'Searching {group}…',
+    'search.groupFailed': 'The {group} section could not be searched this time. Try again in a moment.',
+    'search.capped': 'Showing the first {shown} of {count} results. Add a word to narrow the search.',
 
     'nav.azkar': 'Azkar',
     'nav.competitions': 'Competitions',
